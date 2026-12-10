@@ -16,6 +16,13 @@ export const dynamic = "force-dynamic";
 /** 12Go's sub_id: at most 60 characters of [a-z0-9-_.] */
 const subId = (s: string | null) => `khroutes-${(s ?? "").toLowerCase().replace(/[^a-z0-9\-_.]/g, "") || "direct"}`.slice(0, 60);
 
+/** A real calendar day, YYYY-MM-DD (2027-02-30 is refused) */
+const isDate = (d: string) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+  const t = new Date(`${d}T00:00:00Z`);
+  return !Number.isNaN(t.getTime()) && t.toISOString().slice(0, 10) === d;
+};
+
 export async function GET(req: Request, { params }: { params: Promise<{ from: string; to: string }> }) {
   const { from, to } = await params;
   const a = placeById.get(from);
@@ -35,7 +42,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ from: st
   const pair = a && b ? (legBetween(a.id, b.id)?.tg ?? [tgSlug(a), tgSlug(b)]) : null;
   const target = new URL(pair ? `/en/travel/${pair[0]}/${pair[1]}` : "/en", base);
   const d = url.searchParams.get("d");
-  if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) target.searchParams.set("date", d);
+  if (d && isDate(d)) target.searchParams.set("date", d);
   target.searchParams.set("z", partner);
   target.searchParams.set("sub_id", subId(url.searchParams.get("s")));
 

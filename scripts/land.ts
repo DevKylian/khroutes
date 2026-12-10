@@ -112,7 +112,7 @@ const near = (ring: Pos[]) =>
   ring.some(([lng, lat]) => lng > MAP.B.minLng - 1.5 && lng < MAP.B.maxLng + 1.5 && lat > MAP.B.minLat - 1.5 && lat < MAP.B.maxLat + 1.5);
 
 /** Polygons (Polygon / MultiPolygon geometries) → projected, clipped, simplified rings. */
-function ringsOf(geoms: { type: string; coordinates: unknown }[], tol = TOL): Pt[][] {
+function ringsOf(geoms: { type: string; coordinates?: unknown }[], tol = TOL): Pt[][] {
   const out: Pt[][] = [];
   for (const g of geoms) {
     const polys = (g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []) as Pos[][][];
@@ -129,7 +129,7 @@ function ringsOf(geoms: { type: string; coordinates: unknown }[], tol = TOL): Pt
 }
 
 /** Lines (LineString / MultiLineString) → projected, simplified runs inside the frame. */
-function linesOf(geoms: { type: string; coordinates: unknown }[], tol = TOL): Pt[][] {
+function linesOf(geoms: { type: string; coordinates?: unknown }[], tol = TOL): Pt[][] {
   const out: Pt[][] = [];
   for (const g of geoms) {
     const lines = (g.type === "LineString" ? [g.coordinates] : g.type === "MultiLineString" ? g.coordinates : []) as Pos[][];

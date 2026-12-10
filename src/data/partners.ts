@@ -28,7 +28,8 @@ export function partnerTarget(id: string, q: string | null): string | null {
   const city = (q ?? "").replace(/[^A-Za-z .'-]/g, "").slice(0, 40);
   switch (id) {
     case "trip-hotels":
-      return `https://www.trip.com/hotels/list?keyword=${encodeURIComponent(`${city || "Phnom Penh"} Cambodia`)}&${TRIP}`;
+      // "<City> Cambodia" (the spec's keyword); places across the border already carry their own country
+      return `https://www.trip.com/hotels/list?keyword=${encodeURIComponent(/ (Cambodia|Thailand|Vietnam|Laos)$/.test(city) ? city : `${city || "Phnom Penh"} Cambodia`)}&${TRIP}`;
     case "trip-flights": {
       const m = /^([A-Z]{3})-([A-Z]{3})$/.exec(q ?? "");
       return m ? `https://www.trip.com/flights/?dcity=${m[1]}&acity=${m[2]}&${TRIP}` : `https://www.trip.com/flights/?${TRIP}`;

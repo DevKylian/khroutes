@@ -82,7 +82,7 @@ export const places: Place[] = [
     around: "Phnom Sampov and the bamboo train are short tuk-tuk rides out of town." },
 
   // ── South coast & islands ─────────────────────────────────────
-  { id: "sihanoukville", code: "SHV", name: "Sihanoukville", km: "ក្រុងព្រះសីហនុ", kind: "city", region: "south-coast", country: "KH", lat: 10.6253, lng: 103.5234, image: "koh-rong-sunset", gateway: true,
+  { id: "sihanoukville", code: "SHV", name: "Sihanoukville", km: "ក្រុងព្រះសីហនុ", kind: "city", region: "south-coast", country: "KH", lat: 10.6253, lng: 103.5234, image: "krs-palms", gateway: true,
     blurb: "Port city and the jumping-off point for the islands. Ferries to Koh Rong and Koh Rong Samloem, the train and the expressway to Phnom Penh." },
   // KOS verified 2026-12-10 (Wikipedia, Sihanouk International Airport): IATA KOS, about 20 km east of the city.
   { id: "sihanoukville-airport", code: "KOS", name: "Sihanouk International Airport", short: "Sihanoukville Airport", km: "អាកាសយានដ្ឋានអន្តរជាតិក្រុងព្រះសីហនុ", kind: "airport", region: "south-coast", country: "KH", lat: 10.5797, lng: 103.6366, image: "koh-rong-sunset", tg: "sihanoukville-airport",

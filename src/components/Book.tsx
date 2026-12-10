@@ -10,10 +10,10 @@ const today = () => new Date().toISOString().slice(0, 10);
  * The one booking button, identical everywhere: saffron, ink text, "Check times & book",
  * and "12Go ↗" always visible. It is the only saffron thing on the site.
  */
-export function BookLink({ from, to, src, date, block = false, label = "Check times & book" }: { from: string; to: string; src: string; date?: string; block?: boolean; label?: string }) {
+export function BookLink({ from, to, src, date, block = false }: { from: string; to: string; src: string; date?: string; block?: boolean }) {
   return (
     <a className={`book${block ? " book-block" : ""}`} href={goUrl(from, to, { date, src })} rel="sponsored nofollow noopener" target="_blank">
-      <span className="book-label">{label}</span>
+      <span className="book-label">Check times &amp; book</span>
       <span className="book-12go">12Go ↗</span>
     </a>
   );

@@ -14,7 +14,8 @@
     "rollout:check": "tsx scripts/rollout.ts check",
     "rollout:md": "tsx scripts/rollout.ts md",
     "map:land": "tsx scripts/land.ts",
-    "icons": "tsx scripts/icons.ts"
+    "icons": "tsx scripts/icons.ts",
+    "sources:md": "tsx scripts/sources.ts"
   },
   "dependencies": {
     "@fontsource-variable/kantumruy-pro": "^5.2.0",
