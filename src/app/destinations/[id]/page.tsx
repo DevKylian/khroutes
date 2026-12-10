@@ -46,25 +46,38 @@ export default async function Destination({ params }: { params: Promise<{ id: st
           url: `${SITE.url}/destinations/${p.id}`,
         }}
       />
-      <div className="dest-photo">
-        <Photo k={p.image} priority sizes="100vw" />
+      <div className="dest-hero">
+        <div className="dest-photo">
+          <Photo k={p.image} priority sizes="100vw" />
+        </div>
+        <div className="wrap dest-hero-inner">
+          <header className="dest-head">
+            <Breadcrumbs items={[{ name: "Places", href: "/destinations" }, { name: regions[p.region].name, href: p.region === "borders" ? "/borders" : `/destinations#${p.region}` }, { name: p.name }]} />
+            <p className="r-codes">
+              {p.code}
+              {p.country !== "KH" ? ` · ${countryName[p.country]}` : ""}
+            </p>
+            <h1 className="r-title">{p.name}</h1>
+            {p.km && (
+              <p className="r-km" lang="km">
+                {p.km}
+              </p>
+            )}
+            <p className="dest-blurb">{p.blurb}</p>
+            <ul className="dest-facts">
+              <li>
+                <b>{out.length}</b> routes out
+              </li>
+              <li>
+                <b>{inn.length}</b> routes in
+              </li>
+              <li>{regions[p.region].name}</li>
+            </ul>
+          </header>
+        </div>
       </div>
       <div className="wrap">
-        <Breadcrumbs items={[{ name: "Places", href: "/destinations" }, { name: regions[p.region].name, href: p.region === "borders" ? "/borders" : `/destinations#${p.region}` }, { name: p.name }]} />
-        <header className="dest-head">
-          <p className="r-codes">
-            {p.code}
-            {p.country !== "KH" ? ` · ${countryName[p.country]}` : ""}
-          </p>
-          <h1 className="r-title">{p.name}</h1>
-          {p.km && (
-            <p className="r-km" lang="km">
-              {p.km}
-            </p>
-          )}
-          <p className="dest-blurb">{p.blurb}</p>
-          {p.around && <p className="dest-around">{p.around}</p>}
-        </header>
+        {p.around && <p className="dest-around">{p.around}</p>}
         <div className="dest-grid">
           <div className="dest-main">
             <section>

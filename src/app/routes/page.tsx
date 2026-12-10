@@ -57,15 +57,21 @@ export default function RoutesIndex() {
 
   const used = new Set(rows.map((r) => r.region));
   return (
-    <div className="wrap page">
-      <Breadcrumbs items={[{ name: "Routes" }]} />
-      <header className="page-head">
-        <h1>All routes, A to Z</h1>
-        <p>
-          {rows.filter((r) => !r.multi).length} direct routes and {rows.filter((r) => r.multi).length} multi-leg trips so far. Type a place, a three-letter code or a mode.
-        </p>
-      </header>
-      <RouteIndex rows={rows} regions={(Object.keys(regions) as RegionId[]).filter((r) => used.has(r)).map((r) => ({ id: r, name: regions[r].name }))} />
-    </div>
+    <>
+      <div className="page-top">
+        <div className="wrap">
+          <Breadcrumbs items={[{ name: "Routes" }]} />
+          <header className="page-head">
+            <h1>All routes, A to Z</h1>
+            <p>
+              {rows.filter((r) => !r.multi).length} direct routes and {rows.filter((r) => r.multi).length} multi-leg trips so far. Type a place, a three-letter code or a mode.
+            </p>
+          </header>
+        </div>
+      </div>
+      <div className="wrap page">
+        <RouteIndex rows={rows} regions={(Object.keys(regions) as RegionId[]).filter((r) => used.has(r)).map((r) => ({ id: r, name: regions[r].name }))} />
+      </div>
+    </>
   );
 }

@@ -13,45 +13,51 @@ export const metadata: Metadata = {
 
 export default function Destinations() {
   return (
-    <div className="wrap page">
-      <Breadcrumbs items={[{ name: "Places" }]} />
-      <header className="page-head">
-        <h1>Places</h1>
-        <p>Towns, islands, airports and the cities across the borders, by region. Each place lists every route in and out.</p>
-      </header>
-      {(Object.keys(regions) as RegionId[]).map((r) => (
-        <section key={r} id={r} className="region">
-          <div className="region-head">
-            <h2>{regions[r].name}</h2>
-            <p>{regions[r].blurb}</p>
-          </div>
-          <ul className="dlist">
-            {places
-              .filter((p) => p.region === r)
-              .map((p) => {
-                const href = hubHref(p.id);
-                const body = (
-                  <>
-                    <span className="dl-code">{p.code}</span>
-                    <span className="dl-name">
-                      {p.name}
-                      {p.km && (
-                        <span className="km" lang="km">
-                          {p.km}
-                        </span>
-                      )}
-                    </span>
-                    <span className="dl-meta">
-                      {p.country !== "KH" ? `${countryName[p.country]} · ` : ""}
-                      {legsFrom(p.id).length} routes
-                    </span>
-                  </>
-                );
-                return <li key={p.id}>{href ? <Link href={href}>{body}</Link> : <div className="is-static">{body}</div>}</li>;
-              })}
-          </ul>
-        </section>
-      ))}
-    </div>
+    <>
+      <div className="page-top">
+        <div className="wrap">
+          <Breadcrumbs items={[{ name: "Places" }]} />
+          <header className="page-head">
+            <h1>Places</h1>
+            <p>Towns, islands, airports and the cities across the borders, by region. Each place lists every route in and out.</p>
+          </header>
+        </div>
+      </div>
+      <div className="wrap page">
+        {(Object.keys(regions) as RegionId[]).map((r) => (
+          <section key={r} id={r} className="region">
+            <div className="region-head">
+              <h2>{regions[r].name}</h2>
+              <p>{regions[r].blurb}</p>
+            </div>
+            <ul className="dlist">
+              {places
+                .filter((p) => p.region === r)
+                .map((p) => {
+                  const href = hubHref(p.id);
+                  const body = (
+                    <>
+                      <span className="dl-code">{p.code}</span>
+                      <span className="dl-name">
+                        {p.name}
+                        {p.km && (
+                          <span className="km" lang="km">
+                            {p.km}
+                          </span>
+                        )}
+                      </span>
+                      <span className="dl-meta">
+                        {p.country !== "KH" ? `${countryName[p.country]} · ` : ""}
+                        {legsFrom(p.id).length} routes
+                      </span>
+                    </>
+                  );
+                  return <li key={p.id}>{href ? <Link href={href}>{body}</Link> : <div className="is-static">{body}</div>}</li>;
+                })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </>
   );
 }

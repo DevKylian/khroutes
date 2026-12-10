@@ -27,9 +27,12 @@ const shots = [
     await p.evaluate(async () => {
       for (const i of document.images) {
         i.loading = "eager";
+        i.decoding = "sync"; // full-page captures skip async-decoded images
         i.scrollIntoView({ block: "center" });
-        if (!i.complete) await new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 3000); });
+        await new Promise((r) => setTimeout(r, 80));
+        if (!i.complete || !i.naturalWidth) await new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 3000); });
       }
+      await Promise.all([...document.images].map((i) => i.decode().catch(() => null)));
       window.scrollTo(0, 0);
     });
     await p.waitForLoadState("networkidle");

@@ -140,23 +140,31 @@ function LegPage({ d }: { d: DirectedLeg }) {
 
   return (
     <article className="route">
+      <div className="r-top">
+        <div className="wrap">
+          <Breadcrumbs items={[{ name: "Routes", href: "/routes" }, { name: crumbRegion.name, href: b.region === "borders" ? "/borders" : `/destinations#${b.region}` }, { name: `${a.code} → ${b.code}` }]} />
+          <div className="r-topgrid">
+            <header className="r-head">
+              <Title from={a.name} to={b.name} fromKm={a.id} toKm={b.id} codes={`${a.code} → ${b.code}`} />
+              <p className="r-answer">
+                <b>{legAnswer(d)}</b> {others.length > 0 && <>Also: {others.map((x) => `${x.label ?? modeMeta[primaryMode(x)].label} (${fmtRange(x.minutes)}${x.seasonal ? ", seasonal" : ""})`).join("; ")}.</>}
+              </p>
+              <Figures
+                items={[
+                  { k: "Typical time", v: range },
+                  { k: "How often", v: o.frequency ?? "Times on 12Go", small: !o.frequency || o.frequency.length > 14 },
+                  { k: "By", v: modesLabel(d), small: headlineModes(d).length > 1 },
+                ]}
+              />
+            </header>
+            <aside className="r-book" aria-label="Book">
+              <BookPanel from={a.id} to={b.id} src={src} />
+            </aside>
+          </div>
+        </div>
+      </div>
       <div className="wrap">
-        <Breadcrumbs items={[{ name: "Routes", href: "/routes" }, { name: crumbRegion.name, href: b.region === "borders" ? "/borders" : `/destinations#${b.region}` }, { name: `${a.code} → ${b.code}` }]} />
         <div className="r-grid">
-          <header className="r-head">
-            <Title from={a.name} to={b.name} fromKm={a.id} toKm={b.id} codes={`${a.code} → ${b.code}`} />
-            <p className="r-answer">
-              <b>{legAnswer(d)}</b> {others.length > 0 && <>Also: {others.map((x) => `${x.label ?? modeMeta[primaryMode(x)].label} (${fmtRange(x.minutes)}${x.seasonal ? ", seasonal" : ""})`).join("; ")}.</>}
-            </p>
-            <Figures
-              items={[
-                { k: "Typical time", v: range },
-                { k: "How often", v: o.frequency ?? "Times on 12Go", small: !o.frequency || o.frequency.length > 14 },
-                { k: "By", v: modesLabel(d), small: headlineModes(d).length > 1 },
-              ]}
-            />
-          </header>
-
           <div className="r-main">
             <section>
               <h2>Your options</h2>
@@ -256,9 +264,6 @@ function LegPage({ d }: { d: DirectedLeg }) {
           </div>
 
           <div className="r-side">
-            <aside className="r-book" aria-label="Book">
-              <BookPanel from={a.id} to={b.id} src={src} />
-            </aside>
             <figure className="mapcard">
               <RouteMap highlight={[{ from: a.id, to: b.id, mode: main }]} label={`Map: ${a.name} to ${b.name}`} />
               <figcaption>
@@ -348,28 +353,41 @@ function JourneyPage({ j }: { j: Journey }) {
 
   return (
     <article className="route">
+      <div className="r-top">
+        <div className="wrap">
+          <Breadcrumbs items={[{ name: "Routes", href: "/routes" }, { name: regions[last.region].name, href: last.region === "borders" ? "/borders" : `/destinations#${last.region}` }, { name: `${j.from.name} → ${j.to.name}` }]} />
+          <div className="r-topgrid">
+            <header className="r-head">
+              <Title from={j.from.name} to={j.to.name} fromKm={first.id} toKm={last.id} codes={`${first.code} → ${last.code}`} />
+              <p className="r-answer">
+                <b>
+                  No direct trip: {best.legs.length} legs, {pathModes(best).toLowerCase()} via {via.join(" and ")}, {fmtRange(best.minutes)} of travel
+                </b>{" "}
+                plus the connection{best.legs.length > 2 ? "s" : ""}. {j.paths.length > 1 && <>There {j.paths.length === 2 ? "is one other way" : `are ${j.paths.length - 1} other ways`} below. </>}
+                Book each leg on its own, or add them all to your trip.
+              </p>
+              <Figures
+                items={[
+                  { k: "Travel time", v: fmtRange(best.minutes) },
+                  { k: "Legs", v: String(best.legs.length) },
+                  { k: "By", v: [...new Set(best.legs.map((l) => modeMeta[primaryMode(l)].label))].join(" + "), small: true },
+                ]}
+              />
+              <Steps legs={best.legs} />
+            </header>
+            <aside className="r-book" aria-label="Book">
+              <div className="bookpanel">
+                <p className="bookpanel-h">Leg 1: {first.code} → {P(best.legs[0].to).code}</p>
+                <BookLink from={best.legs[0].from} to={best.legs[0].to} src={`${src}-leg1`} block />
+                <AddToTrip legs={best.legs.map((l) => ({ from: l.from, to: l.to }))} label={`Add all ${best.legs.length} legs to trip`} block />
+                <p className="bookpanel-note">The trip planner keeps the legs in order, with a date and a 12Go button for each.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
       <div className="wrap">
-        <Breadcrumbs items={[{ name: "Routes", href: "/routes" }, { name: regions[last.region].name, href: last.region === "borders" ? "/borders" : `/destinations#${last.region}` }, { name: `${j.from.name} → ${j.to.name}` }]} />
         <div className="r-grid">
-          <header className="r-head">
-            <Title from={j.from.name} to={j.to.name} fromKm={first.id} toKm={last.id} codes={`${first.code} → ${last.code}`} />
-            <p className="r-answer">
-              <b>
-                No direct trip: {best.legs.length} legs, {pathModes(best).toLowerCase()} via {via.join(" and ")}, {fmtRange(best.minutes)} of travel
-              </b>{" "}
-              plus the connection{best.legs.length > 2 ? "s" : ""}. {j.paths.length > 1 && <>There {j.paths.length === 2 ? "is one other way" : `are ${j.paths.length - 1} other ways`} below. </>}
-              Book each leg on its own, or add them all to your trip.
-            </p>
-            <Figures
-              items={[
-                { k: "Travel time", v: fmtRange(best.minutes) },
-                { k: "Legs", v: String(best.legs.length) },
-                { k: "By", v: [...new Set(best.legs.map((l) => modeMeta[primaryMode(l)].label))].join(" + "), small: true },
-              ]}
-            />
-            <Steps legs={best.legs} />
-          </header>
-
           <div className="r-main">
             <section>
               <h2>Ways to do it</h2>
@@ -449,14 +467,6 @@ function JourneyPage({ j }: { j: Journey }) {
           </div>
 
           <div className="r-side">
-            <aside className="r-book" aria-label="Book">
-              <div className="bookpanel">
-                <p className="bookpanel-h">Leg 1: {first.code} → {P(best.legs[0].to).code}</p>
-                <BookLink from={best.legs[0].from} to={best.legs[0].to} src={`${src}-leg1`} block />
-                <AddToTrip legs={best.legs.map((l) => ({ from: l.from, to: l.to }))} label={`Add all ${best.legs.length} legs to trip`} block />
-                <p className="bookpanel-note">The trip planner keeps the legs in order, with a date and a 12Go button for each.</p>
-              </div>
-            </aside>
             <figure className="mapcard">
               <RouteMap highlight={best.legs.map((l) => ({ from: l.from, to: l.to, mode: primaryMode(l) }))} label={`Map: ${j.from.name} to ${j.to.name}`} />
               <figcaption>

@@ -11,15 +11,21 @@ export const metadata: Metadata = {
 
 export default function TripPage() {
   return (
-    <div className="wrap page">
-      <Breadcrumbs items={[{ name: "Trip" }]} />
-      <header className="page-head">
-        <h1>Your trip</h1>
-        <p>Add legs in order, put a date on each, then book them one by one on 12Go. Your trip stays in this browser: nothing is sent anywhere.</p>
-      </header>
-      <Suspense fallback={null}>
-        <Planner />
-      </Suspense>
-    </div>
+    <>
+      <div className="page-top">
+        <div className="wrap">
+          <Breadcrumbs items={[{ name: "Trip" }]} />
+          <header className="page-head">
+            <h1>Your trip</h1>
+            <p>Add legs in order, put a date on each, then book them one by one on 12Go. Your trip stays in this browser: nothing is sent anywhere.</p>
+          </header>
+        </div>
+      </div>
+      <div className="wrap page">
+        <Suspense fallback={null}>
+          <Planner />
+        </Suspense>
+      </div>
+    </>
   );
 }
