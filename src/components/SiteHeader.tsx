@@ -40,7 +40,7 @@ export function SiteHeader() {
     <header className="site-head">
       <div className="wrap head-inner">
         <Link href="/" className="brand" aria-label="khroutes home">
-          <Logo height={36} variant="dark" />
+          <Logo height={34} />
         </Link>
         <NavMenus routes={routes} regions={regs} />
         <div className="head-actions">

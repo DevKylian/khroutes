@@ -33,7 +33,9 @@ const shots = [
         if (!i.complete || !i.naturalWidth) await new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 3000); });
       }
       await Promise.all([...document.images].map((i) => i.decode().catch(() => null)));
-      window.scrollTo(0, 0);
+      // scrollIntoView also slides the swipe rows: put them back at the start
+  for (const e of document.querySelectorAll("*")) if (e.scrollLeft) e.scrollLeft = 0;
+  window.scrollTo(0, 0);
     });
     await p.waitForLoadState("networkidle");
     if (s.menu) {

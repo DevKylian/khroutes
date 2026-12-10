@@ -141,6 +141,9 @@ function LegPage({ d }: { d: DirectedLeg }) {
   return (
     <article className="route">
       <div className="r-top">
+        <div className="r-bg" aria-hidden>
+          <Photo k={b.image} priority decorative />
+        </div>
         <div className="wrap">
           <Breadcrumbs items={[{ name: "Routes", href: "/routes" }, { name: crumbRegion.name, href: b.region === "borders" ? "/borders" : `/destinations#${b.region}` }, { name: `${a.code} → ${b.code}` }]} />
           <div className="r-topgrid">
@@ -354,6 +357,9 @@ function JourneyPage({ j }: { j: Journey }) {
   return (
     <article className="route">
       <div className="r-top">
+        <div className="r-bg" aria-hidden>
+          <Photo k={last.image} priority decorative />
+        </div>
         <div className="wrap">
           <Breadcrumbs items={[{ name: "Routes", href: "/routes" }, { name: regions[last.region].name, href: last.region === "borders" ? "/borders" : `/destinations#${last.region}` }, { name: `${j.from.name} → ${j.to.name}` }]} />
           <div className="r-topgrid">

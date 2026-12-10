@@ -99,7 +99,7 @@ export function LegChip({ leg }: { leg: DirectedLeg }) {
   );
 }
 
-export function Photo({ k, size = 1600, className, priority = false, sizes = "100vw" }: { k: ImageKey; size?: 800 | 1600; className?: string; priority?: boolean; sizes?: string }) {
+export function Photo({ k, size = 1600, className, priority = false, sizes = "100vw", decorative = false }: { k: ImageKey; size?: 800 | 1600; className?: string; priority?: boolean; sizes?: string; decorative?: boolean }) {
   const p = photos[k];
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -108,7 +108,7 @@ export function Photo({ k, size = 1600, className, priority = false, sizes = "10
       src={img(k, size)}
       srcSet={`${img(k, 800)} 800w, ${img(k, 1600)} 1600w`}
       sizes={sizes}
-      alt={p.alt}
+      alt={decorative ? "" : p.alt}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"

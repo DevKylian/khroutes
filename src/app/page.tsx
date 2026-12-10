@@ -14,8 +14,17 @@ import { JsonLd } from "@/components/Boxes";
 import { hubHref, isLiveHub, liveRouteSlugs, routeHref } from "@/data/rollout";
 import { SITE } from "@/lib/links";
 import { sources } from "@/data/sources";
+import type { ImageKey } from "@/data/images";
 
-function AxisCard({ slugs, label, featured }: { slugs: [string, string]; label: string; featured?: boolean }) {
+// The hero already shows Angkor Wat: cards that end in Siem Reap get another Angkor photo.
+const alt: Partial<Record<ImageKey, ImageKey[]>> = { "angkor-wat": ["angkor-sunrise", "angkor-gate", "angkor-aerial"] };
+const pickImage = (used: Set<ImageKey>, k: ImageKey) => {
+  const pick = [k, ...(alt[k] ?? [])].find((x) => !used.has(x)) ?? k;
+  used.add(pick);
+  return pick;
+};
+
+function AxisCard({ slugs, label, featured, image }: { slugs: [string, string]; label: string; featured?: boolean; image?: ImageKey }) {
   const slug = slugs.find((s) => routeHref(s)) ?? slugs[0];
   const href = routeHref(slug);
   const d = legBySlug.get(slug);
@@ -28,30 +37,44 @@ function AxisCard({ slugs, label, featured }: { slugs: [string, string]; label: 
   const firstLeg = d ?? j!.paths[0].legs[0];
   return (
     <li className={`axis mode-${m}${featured ? " is-featured" : ""}`}>
-      <div className="axis-top">
-        <span className="mtile" aria-hidden>
-          <ModeIcon mode={m} size={featured ? 22 : 18} />
-        </span>
-        <span className="axis-codes">
-          {from.code} → {to.code}
+      <div className="axis-media">
+        <Photo k={image ?? to.image} size={featured ? 1600 : 800} sizes={featured ? "(max-width: 900px) 100vw, 55vw" : "(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw"} decorative />
+        <span className="axis-badge">
+          <ModeIcon mode={m} size={15} />
+          {modeMeta[m].label}
         </span>
       </div>
-      <h3 className="axis-title">{href ? <Link href={href}>{label}</Link> : label}</h3>
-      <p className="axis-answer">{answer}</p>
-      <p className="axis-time num">{time}</p>
-      <div className="axis-acts">
-        {href && (
-          <Link href={href} className="axis-more">
-            The full answer →
-          </Link>
-        )}
-        <BookLink from={firstLeg.from} to={firstLeg.to} src={`home-axis-${slug}`} />
+      <div className="axis-body">
+        <div className="axis-top">
+          <span className="axis-codes">
+            {from.code} → {to.code}
+          </span>
+          <span className="axis-time num">{time}</span>
+        </div>
+        <h3 className="axis-title">{href ? <Link href={href}>{label}</Link> : label}</h3>
+        <p className="axis-answer">{answer}</p>
+        <div className="axis-acts">
+          {href && (
+            <Link href={href} className="axis-more" tabIndex={-1} aria-hidden>
+              Full answer →
+            </Link>
+          )}
+          <BookLink from={firstLeg.from} to={firstLeg.to} src={`home-axis-${slug}`} />
+        </div>
       </div>
     </li>
   );
 }
 
+const axisTo = (slugs: [string, string]) => {
+  const slug = slugs.find((s) => routeHref(s)) ?? slugs[0];
+  const d = legBySlug.get(slug);
+  const j = journeyBySlug.get(slug);
+  return d ? placeById.get(d.to)! : placeById.get(j!.paths[0].legs[j!.paths[0].legs.length - 1].to)!;
+};
+
 export default function Home() {
+  const usedImages = new Set<ImageKey>(["angkor-wat"]);
   const hubs = places.filter((p) => isLiveHub(p.id));
   const live = liveRouteSlugs().length;
   const popular = priority
@@ -81,7 +104,7 @@ export default function Home() {
         </div>
         <div className="wrap hero-grid">
           <div className="hero-text">
-            <p className="kicker">Cambodia · bus, van, train, boat, plane</p>
+            <p className="kicker on-dark">Cambodia · bus, van, train, boat, plane</p>
             <h1 className="hero-title">
               Where <span className="to">to</span> in Cambodia?
             </h1>
@@ -114,7 +137,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="band band-sand">
+      <section className="band band-axes">
         <div className="wrap">
           <div className="block-head">
             <div>
@@ -127,7 +150,7 @@ export default function Home() {
           </div>
           <ul className="axes">
             {priority.map((ax, i) => (
-              <AxisCard key={ax.label} slugs={ax.slugs} label={ax.label} featured={i === 0} />
+              <AxisCard key={ax.label} slugs={ax.slugs} label={ax.label} featured={i === 0} image={pickImage(usedImages, axisTo(ax.slugs).image)} />
             ))}
           </ul>
         </div>
@@ -201,14 +224,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band band-ink">
+      <section className="band band-soft">
         <div className="wrap">
           <div className="block-head">
             <div>
-              <p className="kicker on-dark">Overland</p>
+              <p className="kicker">Overland</p>
               <h2>Across the land borders</h2>
             </div>
-            <Link href="/borders" className="btn-line on-dark">
+            <Link href="/borders" className="btn-line">
               Borders →
             </Link>
           </div>
@@ -228,24 +251,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band band-laterite how">
+      <section className="band how">
         <div className="wrap">
-          <p className="kicker on-dark">The method</p>
-          <h2>How khroutes works</h2>
-          <ol className="how-list">
-            <li>
-              <b>The answer first.</b> Mode, typical time and how often it runs, before anything else.
-            </li>
-            <li>
-              <b>Only sourced numbers.</b> Every time comes from an operator, a timetable or a dated route guide. No fare is printed: fares are live on 12Go.
-            </li>
-            <li>
-              <b>One booking partner.</b> The saffron button opens 12Go in a new tab. We may earn a commission.
-            </li>
-          </ol>
-          <Link href="/about" className="btn-line on-dark">
-            More on how it works →
-          </Link>
+          <div className="how-card">
+            <p className="kicker on-dark">The method</p>
+            <h2>How khroutes works</h2>
+            <ol className="how-list">
+              <li>
+                <b>The answer first.</b> Mode, typical time and how often it runs, before anything else.
+              </li>
+              <li>
+                <b>Only sourced numbers.</b> Every time comes from an operator, a timetable or a dated route guide. No fare is printed: fares are live on 12Go.
+              </li>
+              <li>
+                <b>One booking partner.</b> The saffron button opens 12Go in a new tab. We may earn a commission.
+              </li>
+            </ol>
+            <Link href="/about" className="btn-line on-dark">
+              More on how it works →
+            </Link>
+          </div>
         </div>
       </section>
     </>

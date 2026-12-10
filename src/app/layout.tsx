@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import "@fontsource/young-serif/400.css";
+import "@fontsource-variable/bricolage-grotesque/index.css";
+import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/kantumruy-pro/wght.css";
 import "./globals.css";
 import { Logo } from "@/components/Logo";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#F5EEE1" };
+export const viewport: Viewport = { themeColor: "#FFFFFF" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const { routes } = menuData();
