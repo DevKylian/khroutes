@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><mask id="kh-angkor-m-1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#000"/>
+  <path d="M23.5 46 V34 C23.5 17.2 29.45 8.4 32 6 C34.55 8.4 40.5 17.2 40.5 34 V46 Z" fill="#fff"/><path d="M22.5 39.76 H41.5 M22.5 33.52 H41.5 M22.5 27.28 H41.5 M22.5 21.04 H41.5 " stroke="#000" stroke-width="1.4"/>
+  <path d="M9 46 V38.2 C9 27.28 13.2 21.56 15 20 C16.8 21.56 21 27.28 21 38.2 V46 Z" fill="#fff"/><path d="M8 40.93 H22 M8 35.86 H22 M8 30.79 H22 " stroke="#000" stroke-width="1.4"/>
+  <path d="M43 46 V38.2 C43 27.28 47.2 21.56 49 20 C50.8 21.56 55 27.28 55 38.2 V46 Z" fill="#fff"/><path d="M42 40.93 H56 M42 35.86 H56 M42 30.79 H56 " stroke="#000" stroke-width="1.4"/>
+  <path d="M6 47.5 H58 V52 H6 Z M2 53.5 H62 V58 H2 Z" fill="#fff"/></mask><rect width="64" height="64" fill="#D9B47C" mask="url(#kh-angkor-m-1)"/></svg>

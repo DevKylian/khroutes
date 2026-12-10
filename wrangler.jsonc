@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "khroutes",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "khroutes" }
+  ],
+  "vars": {
+    // 12Go partner id (the "z" parameter), shared with thailandvoyager.com and phroutes.com.
+    // Read at request time by /go; sub_id is "khroutes-<page>" so the sites stay apart in reports.
+    "TWELVEGO_PARTNER_ID": "17003608",
+    "TWELVEGO_BASE": "https://12go.asia"
+  },
+  "observability": { "enabled": true }
+  // Uncomment once khroutes.com has been added to this Cloudflare account (Websites → Add a domain).
+  // Until then `npm run deploy` publishes on the workers.dev URL only.
+  // ,"routes": [
+  //   { "pattern": "khroutes.com", "custom_domain": true },
+  //   { "pattern": "www.khroutes.com", "custom_domain": true }
+  // ]
+}
