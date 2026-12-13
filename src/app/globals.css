@@ -817,6 +817,16 @@ a.nav-h:hover {
   object-position: center 26%;
   mask-image: linear-gradient(90deg, transparent, black 44%);
 }
+/* Landscape crops keep the temple spires, waterline and boat in view. */
+@media (min-width: 761px) {
+  .hero-photo[data-scene="angkor-wat"] img { object-position: center 10%; }
+  .hero-photo[data-scene="krs-palms"] img { object-position: center 49%; }
+  .hero-photo[data-scene="kampot-river"] img { object-position: center 84%; }
+  .hero-photo[data-scene="pp-riverside"] img { object-position: center 90%; }
+}
+@media (min-width: 1800px) {
+  .hero-photo[data-scene="pp-riverside"] img { object-position: center 65%; }
+}
 .hero-photo::after {
   content: "";
   position: absolute;

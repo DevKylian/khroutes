@@ -16,7 +16,7 @@ export function Scenery() {
   const [key, name] = views[index];
   return (
     <>
-      <div className="hero-photo">
+      <div className="hero-photo" data-scene={key}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img key={key} src={img(key, 1600)} srcSet={`${img(key, 800)} 800w, ${img(key, 1600)} 1600w`}
           sizes="(max-width: 760px) 100vw, 75vw" alt={photos[key].alt} fetchPriority="high" />
