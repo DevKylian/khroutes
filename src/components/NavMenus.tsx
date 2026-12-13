@@ -127,7 +127,7 @@ export function NavMenus({ routes, regions }: { routes: MenuRoute[]; regions: Me
       )}
       {item(
         "places",
-        "Places",
+        "Destinations",
         <>
           <div className="nav-regions">
             {regions.map((r) => (
@@ -156,6 +156,8 @@ export function NavMenus({ routes, regions }: { routes: MenuRoute[]; regions: Me
           </Link>
         </>,
       )}
+      <Link href="/borders" className="nav-link">Borders</Link>
+      <Link href="/#map" className="nav-link">Route map</Link>
       <Link href="/about" className="nav-link">
         How it works
       </Link>

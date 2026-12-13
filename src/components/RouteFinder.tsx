@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { PlaceCombo } from "./PlaceCombo";
 import { areas, journeyBySlug, legBySlug, legSlug } from "@/lib/graph";
-import { Arrow } from "./ModeIcon";
+import { places } from "@/data/places";
 import { isLiveRoute } from "@/data/rollout";
 
 export function resolveRoute(from: string, to: string): string {
@@ -23,6 +23,7 @@ export function RouteFinder() {
   const router = useRouter();
   const [from, setFrom] = useState<string | null>(null);
   const [to, setTo] = useState<string | null>(null);
+  const destinations = places.filter(p => p.id !== from).map(p => p.id);
   const ready = from && to && from !== to;
   return (
     <form
@@ -37,7 +38,7 @@ export function RouteFinder() {
       }}
     >
       <div className="finder-pair">
-        <PlaceCombo label="From" value={from} onChange={setFrom} placeholder="Town or island" />
+        <PlaceCombo label="From" onEdit={() => setFrom(null)} value={from} onChange={id => { setFrom(id); if (id === to) setTo(null); }} placeholder="Departure city or island" />
         <button
           type="button"
           className="finder-swap"
@@ -52,10 +53,13 @@ export function RouteFinder() {
             <path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" />
           </svg>
         </button>
-        <PlaceCombo label="To" value={to} onChange={setTo} placeholder="Where next?" />
+        <PlaceCombo label="To" onEdit={() => setTo(null)} only={destinations} value={to} onChange={setTo} placeholder="Choose a destination" />
       </div>
       <button type="submit" className={`finder-go ${ready ? "is-ready" : ""}`}>
-        Show me how <Arrow size={18} />
+        <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5" strokeLinecap="round"/>
+        </svg>
+        Find route
       </button>
     </form>
   );

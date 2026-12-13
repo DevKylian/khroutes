@@ -45,7 +45,10 @@ export function SiteHeader() {
         <NavMenus routes={routes} regions={regs} />
         <div className="head-actions">
           <Link href="/trip" className="nav-trip">
-            Trip <TripNavCount />
+            <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" fill="none" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="15" rx="3"/><path d="M9 6V3h6v3M9 10v7m6-7v7"/>
+            </svg>
+            My trip <TripNavCount />
           </Link>
           <MobileMenu routes={routes} regions={regs} />
         </div>

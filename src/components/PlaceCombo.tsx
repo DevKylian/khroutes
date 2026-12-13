@@ -24,6 +24,7 @@ export function PlaceCombo({
   placeholder,
   only,
   autoFocus,
+  onEdit,
 }: {
   label: string;
   value: string | null;
@@ -31,6 +32,7 @@ export function PlaceCombo({
   placeholder?: string;
   only?: string[];
   autoFocus?: boolean;
+  onEdit?: () => void;
 }) {
   const id = useId();
   const selected = places.find((p) => p.id === value) ?? null;
@@ -69,7 +71,8 @@ export function PlaceCombo({
           autoFocus={autoFocus}
           role="combobox"
           aria-expanded={open}
-          aria-controls={`${id}-list`}
+          aria-controls={open && results.length ? `${id}-list` : undefined}
+          aria-activedescendant={open && results[active] ? `${id}-${active}` : undefined}
           aria-autocomplete="list"
           autoComplete="off"
           placeholder={selected ? selected.name : placeholder}
@@ -81,6 +84,7 @@ export function PlaceCombo({
           }}
           onBlur={() => setTimeout(() => setOpen(false), 120)}
           onChange={(e) => {
+            if (selected) onEdit?.();
             setQ(e.target.value);
             setActive(0);
             setOpen(true);
@@ -88,7 +92,7 @@ export function PlaceCombo({
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") {
               e.preventDefault();
-              setActive((a) => Math.min(a + 1, results.length - 1));
+              setActive((a) => Math.max(0, Math.min(a + 1, results.length - 1)));
             } else if (e.key === "ArrowUp") {
               e.preventDefault();
               setActive((a) => Math.max(a - 1, 0));
@@ -99,11 +103,13 @@ export function PlaceCombo({
           }}
         />
       </div>
+      {open && results.length === 0 && <p className="combo-list combo-empty" role="status">No matches. Try another place or airport code.</p>}
       {open && results.length > 0 && (
         <ul className="combo-list" id={`${id}-list`} role="listbox">
           {results.map((p, i) => (
             <li
               key={p.id}
+              id={`${id}-${i}`}
               role="option"
               aria-selected={i === active}
               className={i === active ? "is-active" : ""}

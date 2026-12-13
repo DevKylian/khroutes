@@ -29,7 +29,7 @@ export function RouteIndex({ rows, regions }: { rows: IndexRow[]; regions: { id:
       (r) =>
         (!region || r.region === region) &&
         (kind === "all" || (kind === "border" ? r.border : (kind === "multi") === r.multi)) &&
-        (!s || `${r.from} ${r.to} ${r.fromCode} ${r.toCode} ${r.modes}`.toLowerCase().includes(s)),
+        (!s || s.split(/\s+/).every(word => word === "to" || `${r.from} ${r.to} ${r.fromCode} ${r.toCode} ${r.modes}`.toLowerCase().includes(word))),
     );
   }, [rows, q, region, kind]);
   const groups = useMemo(() => {
@@ -69,6 +69,11 @@ export function RouteIndex({ rows, regions }: { rows: IndexRow[]; regions: { id:
           </button>
         ))}
       </div>
+      {(q || region || kind !== "all") && (
+        <button className="reset-filters" type="button" onClick={() => { setQ(""); setRegion(null); setKind("all"); }}>
+          Clear filters
+        </button>
+      )}
       {groups.map(([letter, rs]) => (
         <section key={letter} className="ridx-group">
           <h2 className="ridx-letter">{letter}</h2>
@@ -93,7 +98,7 @@ export function RouteIndex({ rows, regions }: { rows: IndexRow[]; regions: { id:
           </ul>
         </section>
       ))}
-      {!list.length && <p className="muted">No published route matches. Try the search on the home page: it plans any trip.</p>}
+      {!list.length && <p className="muted">No published route matches. Try the <Link href="/#find">route finder</Link> for connecting journeys.</p>}
     </div>
   );
 }

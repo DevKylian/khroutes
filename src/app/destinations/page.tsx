@@ -3,6 +3,7 @@ import Link from "next/link";
 import { places, regions, countryName, type RegionId } from "@/data/places";
 import { legsFrom } from "@/lib/graph";
 import { hubHref } from "@/data/rollout";
+import { Photo } from "@/components/Cards";
 import { Breadcrumbs } from "@/components/Boxes";
 
 export const metadata: Metadata = {
@@ -16,14 +17,27 @@ export default function Destinations() {
     <>
       <div className="page-top">
         <div className="wrap">
-          <Breadcrumbs items={[{ name: "Places" }]} />
+          <Breadcrumbs items={[{ name: "Destinations" }]} />
           <header className="page-head">
-            <h1>Places</h1>
+            <h1>Destinations</h1>
             <p>Towns, islands, airports and the cities across the borders, by region. Each place lists every route in and out.</p>
           </header>
         </div>
       </div>
       <div className="wrap page">
+        <ul className="places hub-links" aria-label="Destination guides">
+          {places.map(place => {
+            const href = hubHref(place.id);
+            return href && (
+              <li className="place" key={place.id}>
+                <Link href={href}>
+                  <span className="place-img"><Photo k={place.image} size={800} sizes="(max-width: 700px) 65vw, 24vw" decorative /></span>
+                  <span className="place-body"><span className="place-name">{place.short ?? place.name}</span></span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
         {(Object.keys(regions) as RegionId[]).map((r) => (
           <section key={r} id={r} className="region">
             <div className="region-head">

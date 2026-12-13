@@ -56,8 +56,9 @@ export function MobileMenu({ routes, regions }: { routes: MenuRoute[]; regions: 
               </Link>
             </li>
           </ul>
-          <p className="mmenu-h">Places</p>
+          <p className="mmenu-h">Destinations</p>
           <ul className="mmenu-list">
+            <li><Link href="/destinations" onClick={close} className="mmenu-more">All destinations →</Link></li>
             {regions.map((r) => (
               <li key={r.id}>
                 <Link href={r.href} onClick={close} className="mmenu-region">
@@ -76,6 +77,7 @@ export function MobileMenu({ routes, regions }: { routes: MenuRoute[]; regions: 
             ))}
           </ul>
           <div className="mmenu-links">
+            <Link href="/#map" onClick={close}>Route map</Link>
             <Link href="/about" onClick={close}>
               How it works
             </Link>

@@ -5,6 +5,7 @@ import { priority } from "@/data/priority";
 import { durationRange, journeyBySlug, legBySlug, legsFrom, primaryMode } from "@/lib/graph";
 import { fmtRange, modeMeta } from "@/lib/format";
 import { legAnswer } from "@/lib/answer";
+import { Scenery } from "@/components/Scenery";
 import { RouteFinder } from "@/components/RouteFinder";
 import { NetworkMap } from "@/components/NetworkMap";
 import { Photo } from "@/components/Cards";
@@ -24,7 +25,7 @@ const pickImage = (used: Set<ImageKey>, k: ImageKey) => {
   return pick;
 };
 
-function AxisCard({ slugs, label, featured, image }: { slugs: [string, string]; label: string; featured?: boolean; image?: ImageKey }) {
+function AxisCard({ slugs, label, image }: { slugs: [string, string]; label: string; image?: ImageKey }) {
   const slug = slugs.find((s) => routeHref(s)) ?? slugs[0];
   const href = routeHref(slug);
   const d = legBySlug.get(slug);
@@ -36,9 +37,9 @@ function AxisCard({ slugs, label, featured, image }: { slugs: [string, string]; 
   const answer = d ? legAnswer(d) : `${j!.paths[0].legs.map((l) => modeMeta[primaryMode(l)].label).join(" + ")}, ${time}.`;
   const firstLeg = d ?? j!.paths[0].legs[0];
   return (
-    <li className={`axis mode-${m}${featured ? " is-featured" : ""}`}>
+    <li className={`axis mode-${m}`}>
       <div className="axis-media">
-        <Photo k={image ?? to.image} size={featured ? 1600 : 800} sizes={featured ? "(max-width: 900px) 100vw, 55vw" : "(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw"} decorative />
+        <Photo k={image ?? to.image} size={800} sizes="(max-width: 640px) 90vw, (max-width: 1100px) 50vw, 33vw" decorative />
         <span className="axis-badge">
           <ModeIcon mode={m} size={15} />
           {modeMeta[m].label}
@@ -56,7 +57,7 @@ function AxisCard({ slugs, label, featured, image }: { slugs: [string, string]; 
         <div className="axis-acts">
           {href && (
             <Link href={href} className="axis-more" tabIndex={-1} aria-hidden>
-              Full answer →
+              View route →
             </Link>
           )}
           <BookLink from={firstLeg.from} to={firstLeg.to} src={`home-axis-${slug}`} />
@@ -85,44 +86,57 @@ export default function Home() {
       const j = journeyBySlug.get(slug);
       const a = d ? placeById.get(d.from)! : placeById.get(j!.paths[0].legs[0].from)!;
       const b = d ? placeById.get(d.to)! : placeById.get(j!.paths[0].legs[j!.paths[0].legs.length - 1].to)!;
-      return { href: routeHref(slug)!, codes: `${a.code} → ${b.code}`, label: `${a.short ?? a.name} to ${b.short ?? b.name}` };
+      return { href: routeHref(slug)!, label: `${a.short ?? a.name} → ${b.short ?? b.name}` };
     })
     .filter((x) => x !== null)
-    .slice(0, 5);
+    .slice(0, 3);
   const stats = [
-    { n: live, label: "routes answered, more every Tuesday" },
-    { n: borders.length, label: "land borders, open or not" },
-    { n: Object.keys(sources).length, label: "named sources behind the times" },
-    { n: 1, label: "booking partner: 12Go" },
+    { n: live, label: "published routes" },
+    { n: borders.length, label: "land crossings" },
+    { n: Object.keys(sources).length, label: "reference sources" },
+    { n: 1, label: "booking partner" },
   ];
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url, description: SITE.tagline }} />
       <section className="hero">
-        <div className="hero-photo">
-          <Photo k="angkor-wat" priority sizes="(max-width: 900px) 100vw, 45vw" />
-        </div>
         <div className="wrap hero-grid">
           <div className="hero-text">
-            <p className="kicker on-dark">Cambodia · bus, van, train, boat, plane</p>
-            <h1 className="hero-title">
-              Where <span className="to">to</span> in Cambodia?
-            </h1>
-            <p className="hero-sub">Pick two places. You get the answer first: how you go, how long it takes, how often it runs. Then a button to book it on 12Go.</p>
-            <RouteFinder />
-            <div className="hero-popular">
-              <span>Most asked</span>
-              <ul>
-                {popular.map((x) => (
-                  <li key={x.href}>
-                    <Link href={x.href} title={x.label}>
-                      {x.codes}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <p className="kicker on-dark">Cambodia transport guide</p>
+            <h1 className="hero-title">Where to in<br />Cambodia<span>?</span></h1>
+            <p className="hero-sub">Compare buses, trains, ferries and flights. Find travel times and book your journey with 12Go.</p>
           </div>
+          <Scenery />
+        </div>
+      </section>
+      <div className="wrap search-dock">
+        <RouteFinder />
+        <div className="hero-popular">
+          <span>Popular</span>
+          <ul>
+            {popular.map(x => (
+              <li key={x.href}><Link href={x.href}>{x.label}</Link></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <section className="band band-axes">
+        <div className="wrap">
+          <div className="block-head">
+            <div>
+              <p className="kicker">Explore Cambodia</p>
+              <h2>Popular routes</h2>
+            </div>
+            <Link href="/routes" className="btn-line">
+              All routes →
+            </Link>
+          </div>
+          <ul className="axes">
+            {priority.map((ax) => (
+              <AxisCard key={ax.label} slugs={ax.slugs} label={ax.label} image={ax.slugs[0] === "bangkok-to-siem-reap" ? "bangkok-wat-arun" : pickImage(usedImages, axisTo(ax.slugs).image)} />
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -137,30 +151,11 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="band band-axes">
-        <div className="wrap">
-          <div className="block-head">
-            <div>
-              <p className="kicker">The six big ones</p>
-              <h2>The routes everyone takes</h2>
-            </div>
-            <Link href="/routes" className="btn-line">
-              Every route, A to Z →
-            </Link>
-          </div>
-          <ul className="axes">
-            {priority.map((ax, i) => (
-              <AxisCard key={ax.label} slugs={ax.slugs} label={ax.label} featured={i === 0} image={pickImage(usedImages, axisTo(ax.slugs).image)} />
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="mapblock" aria-labelledby="map-h">
+      <section id="map" className="mapblock" aria-labelledby="map-h">
         <div className="wrap mapblock-grid">
           <div className="mapblock-text">
             <p className="kicker on-dark">The network</p>
-            <h2 id="map-h">The triangle, and the ways out</h2>
+            <h2 id="map-h">Cambodia by route</h2>
             <p>Siem Reap, Phnom Penh and the south coast hold most trips. From there, open land borders lead to Vietnam and Laos; the crossings to Thailand are suspended, so Bangkok is a flight.</p>
             <ul className="legend">
               <li>
@@ -190,8 +185,8 @@ export default function Home() {
         <div className="wrap">
           <div className="block-head">
             <div>
-              <p className="kicker">Hubs</p>
-              <h2>Places</h2>
+              <p className="kicker">Destinations</p>
+              <h2>Where to go</h2>
             </div>
             <Link href="/destinations" className="btn-line">
               All places →
