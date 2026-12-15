@@ -5,12 +5,12 @@ import { placeById, regions } from "@/data/places";
 import { allRouteSlugs, bordersFor, durationRange, isInternational, journeyBySlug, journeys, km, legBySlug, legsFrom, legsTo, primaryMode, type DirectedLeg, type Journey } from "@/lib/graph";
 import { fmtRange, modeMeta } from "@/lib/format";
 import { headlineModes, journeyTitle, legAnswer, legTitle, modesLabel, modesText, pathModes, pathVia } from "@/lib/answer";
-import { abs, fitDescription, fitTitle, fmtDate, legSourceKeys, pageMeta, routeDates, routeSourceKeys, webPageLd } from "@/lib/seo";
+import { abs, fitDescription, fitTitle, legSourceKeys, pageMeta, routeDates, routeSourceKeys, webPageLd } from "@/lib/seo";
 import { AddToTrip, BookLink, BookPanel } from "@/components/Book";
 import { KhmerName, LegChip, Photo } from "@/components/Cards";
 import { ModeIcon } from "@/components/ModeIcon";
 import { RouteMap } from "@/components/RouteMap";
-import { BorderBox, Breadcrumbs, JsonLd, SourcesNote, ThailandLinks } from "@/components/Boxes";
+import { BorderBox, Breadcrumbs, Byline, JsonLd, SourcesNote, ThailandLinks } from "@/components/Boxes";
 import { goUrl, TV } from "@/lib/links";
 import { hubHref, isLiveRoute, routeHref } from "@/data/rollout";
 import { sourceList } from "@/data/sources";
@@ -61,6 +61,7 @@ function RouteLd({ slug, title, description }: { slug: string; title: string; de
         description,
         published,
         modified,
+        authored: true,
         extra: {
           primaryImageOfPage: { "@type": "ImageObject", url: abs(`/routes/${slug}/opengraph-image`), width: 1200, height: 630 },
           citation: sourceList(sourceKeys).map((s) => ({ "@type": "CreativeWork", name: s.name, url: s.url })),
@@ -71,19 +72,7 @@ function RouteLd({ slug, title, description }: { slug: string; title: string; de
 }
 
 function Updated({ slug }: { slug: string }) {
-  const { modified } = routeDates(slug);
-  const sourceKeys = routeSourceKeys(slug);
-  return (
-    <p className="r-updated">
-      Updated <time dateTime={modified}>{fmtDate(modified)}</time>
-      {sourceList(sourceKeys).length > 0 && (
-        <>
-          {" · "}
-          <a href="#sources">Sources</a>
-        </>
-      )}
-    </p>
-  );
+  return <Byline className="r-updated" updated={routeDates(slug).modified} sources={sourceList(routeSourceKeys(slug)).length > 0} />;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

@@ -17,10 +17,10 @@ export const DESC_MIN = 110;
 export const DESC_MAX = 160;
 const BRAND = ` · ${SITE.name}`;
 
-/** The first candidate that fits in 60 characters, with the brand suffix if it still fits. */
+/** The first candidate that fits in 60 characters, with the brand suffix if it still fits (and is not already in it). */
 export function fitTitle(...candidates: string[]) {
   const t = candidates.find((c) => c.length <= TITLE_MAX) ?? candidates[candidates.length - 1];
-  return t.length + BRAND.length <= TITLE_MAX ? t + BRAND : t;
+  return !t.toLowerCase().includes(SITE.name) && t.length + BRAND.length <= TITLE_MAX ? t + BRAND : t;
 }
 
 /** The first part, then each following part that still fits in 160 characters, in order. */
@@ -37,9 +37,10 @@ export const abs = (path: string) => `${SITE.url}${path === "/" ? "" : path}`;
 /** The site card (src/app/opengraph-image.tsx, 1200×630). Segments with their own opengraph-image file keep theirs: file metadata wins. */
 const DEFAULT_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "khroutes: how to get from A to B in Cambodia" };
 
-export function pageMeta({ title, description, path, image = DEFAULT_IMAGE }: { title: string; description: string; path: string; image?: { url: string; width: number; height: number; alt: string } }): Metadata {
+export function pageMeta({ title, description, path, image = DEFAULT_IMAGE, noindex = false }: { title: string; description: string; path: string; image?: { url: string; width: number; height: number; alt: string }; /** noindex, follow (legal notice, privacy) */ noindex?: boolean }): Metadata {
   return {
     title: { absolute: title },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     description,
     alternates: { canonical: abs(path) },
     openGraph: {
@@ -57,6 +58,16 @@ export function pageMeta({ title, description, path, image = DEFAULT_IMAGE }: { 
 
 export const ORG_ID = `${SITE.url}/#organization`;
 export const WEBSITE_ID = `${SITE.url}/#website`;
+export const PERSON_ID = `${SITE.url}/authors#kylian-dev`;
+
+/** The author, linked to the organization. Defined in full on /authors (ProfilePage). */
+export const person = {
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: SITE.author,
+  url: `${SITE.url}/authors`,
+  worksFor: { "@id": ORG_ID },
+};
 
 /** Organization + WebSite: rendered once per page by the layout, referenced everywhere by @id. */
 export const siteGraph = {
@@ -69,6 +80,9 @@ export const siteGraph = {
       url: SITE.url,
       logo: { "@type": "ImageObject", url: `${SITE.url}/logo/khroutes-mark-512.png`, width: 1024, height: 1024 },
       description: SITE.tagline,
+      email: SITE.email,
+      founder: { "@id": PERSON_ID },
+      contactPoint: { "@type": "ContactPoint", contactType: "editorial", email: SITE.email, availableLanguage: ["en", "fr"] },
     },
     {
       "@type": "WebSite",
@@ -83,7 +97,7 @@ export const siteGraph = {
 };
 
 /** The page node: WebPage (or a subtype) linked to the site, the publisher and the breadcrumb. */
-export function webPageLd({ type = "WebPage", path, name, description, published, modified, extra = {} }: { type?: string | string[]; path: string; name: string; description: string; published?: string; modified?: string; extra?: Record<string, unknown> }) {
+export function webPageLd({ type = "WebPage", path, name, description, published, modified, authored = false, extra = {} }: { type?: string | string[]; path: string; name: string; description: string; published?: string; modified?: string; /** content page: credit the author */ authored?: boolean; extra?: Record<string, unknown> }) {
   return {
     "@context": "https://schema.org",
     "@type": type,
@@ -94,6 +108,7 @@ export function webPageLd({ type = "WebPage", path, name, description, published
     inLanguage: "en",
     isPartOf: { "@id": WEBSITE_ID },
     publisher: { "@id": ORG_ID },
+    ...(authored ? { author: { "@id": PERSON_ID } } : {}),
     ...(path !== "/" ? { breadcrumb: { "@id": `${abs(path)}#breadcrumb` } } : {}),
     ...(published ? { datePublished: published } : {}),
     ...(modified ? { dateModified: modified } : {}),
@@ -105,7 +120,7 @@ export function webPageLd({ type = "WebPage", path, name, description, published
 export const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 /** Dates of pages that do not follow the waves: bump when the page's text changes. */
-export const STATIC_UPDATED = { about: "2026-12-10", trip: "2026-12-10" } as const;
+export const STATIC_UPDATED = { about: "2026-12-10", trip: "2026-12-10", authors: "2026-12-15", contact: "2026-12-15", legal: "2026-12-15", privacy: "2026-12-15" } as const;
 
 /** The source keys a leg cites (legs.ts lists them once for both directions). */
 export const legSourceKeys = (d: DirectedLeg) => rawLegs.find((l) => (l.a === d.from && l.b === d.to) || (l.a === d.to && l.b === d.from))?.sources ?? [];

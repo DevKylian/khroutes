@@ -35,6 +35,8 @@ export function llmsTxt() {
     `- [Land borders](${abs("/borders")}): the six crossings, open or suspended, and where you change bus`,
     `- [How khroutes works](${abs("/about")}): where the numbers come from, how the site earns money`,
     `- [Trip planner](${abs("/trip")}): chain legs and book each one on 12Go`,
+    `- [Author](${abs("/authors")}): ${SITE.author}, who researches and writes every page`,
+    `- [Contact](${abs("/contact")}): ${SITE.email}, for corrections`,
     "",
     "## Routes",
     "",

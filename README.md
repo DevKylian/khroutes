@@ -110,6 +110,7 @@ Règles appliquées par le code (vérifiées par un crawl des 121 pages, toutes 
 | `/llms.txt` (plan du site) et `/llms-full.txt` (réponse, options, où acheter, sources de chaque trajet publié), en `noindex` | `src/lib/llms.ts` |
 | Images : `width`/`height` réels (CLS ≈ 0), WebP 800 et 1600, `lazy` sauf l’image du haut | `src/data/images.ts`, `Photo` |
 | Liens d’affiliation : `rel="sponsored nofollow noopener noreferrer"`, mention de commission à côté | `Book.tsx`, `Boxes.tsx` |
+| Pages de confiance : `/about`, `/authors` (Kylian Dev, `ProfilePage` + `Person` relié à l’organisation), `/contact` (contact@khroutes.com), `/legal` et `/privacy` en `noindex, follow`, hors sitemap. Liens dans le pied de page. Auteur et date « Updated » visibles sur les trajets, les destinations et `/borders` | `src/app/*`, `Byline` dans `Boxes.tsx` |
 | Manifest, favicon SVG, apple-touch-icon, `theme-color` | `src/app/manifest.ts`, `icon.svg`, `apple-icon.png` |
 
 `worker.ts` enveloppe le worker d’OpenNext (`wrangler.jsonc` → `main`) :

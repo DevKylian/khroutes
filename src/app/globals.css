@@ -2458,6 +2458,12 @@ a.rr-main:hover .rr-names {
 .r-updated a {
   color: #fff;
 }
+.byline,
+.page-head .byline {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
 .srcnote {
   scroll-margin-top: 90px;
   border-top: 1px solid var(--rule);

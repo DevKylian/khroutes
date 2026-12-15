@@ -13,6 +13,9 @@ export const SITE = {
   name: "khroutes",
   domain: "khroutes.com",
   url: "https://khroutes.com",
+  email: "contact@khroutes.com",
+  /** Publisher and author of every page (/authors) */
+  author: "Kylian Dev",
   tagline: "How to get from A to B in Cambodia: buses, vans, trains, boats and flights, and the land borders to Vietnam and Laos.",
 };
 
@@ -24,4 +27,5 @@ export const TV = {
   kohMak: "https://www.thailandvoyager.com/destination/koh-mak",
   pattaya: "https://www.thailandvoyager.com/destination/pattaya",
   bangkokToKohChang: "https://www.thailandvoyager.com/bangkok-to-koh-chang",
+  home: "https://www.thailandvoyager.com/",
 };

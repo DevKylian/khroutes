@@ -19,7 +19,7 @@ const secondary: { id: PartnerId; q?: string; text: string }[] = [
 export default function About() {
   return (
     <>
-      <JsonLd data={webPageLd({ type: "AboutPage", path: "/about", name: TITLE, description: DESC, modified: STATIC_UPDATED.about, extra: { about: { "@id": ORG_ID } } })} />
+      <JsonLd data={webPageLd({ type: "AboutPage", path: "/about", name: TITLE, description: DESC, modified: STATIC_UPDATED.about, authored: true, extra: { about: { "@id": ORG_ID } } })} />
       <div className="page-top">
         <div className="wrap">
           <Breadcrumbs path="/about" items={[{ name: "How it works" }]} />

@@ -6,7 +6,7 @@ import { directedLegs, journeys } from "@/lib/graph";
 import { latestLiveWaveDate, routeHref } from "@/data/rollout";
 import { fitTitle, pageMeta, webPageLd } from "@/lib/seo";
 import { sourceList } from "@/data/sources";
-import { Breadcrumbs, JsonLd, SourcesNote, ThailandLinks } from "@/components/Boxes";
+import { Breadcrumbs, Byline, JsonLd, SourcesNote, ThailandLinks } from "@/components/Boxes";
 import { RouteList } from "@/components/Cards";
 import { TV } from "@/lib/links";
 
@@ -23,6 +23,7 @@ export default function Borders() {
           name: TITLE,
           description: DESC,
           modified: latestLiveWaveDate(),
+          authored: true,
           extra: { citation: sourceList(borders.flatMap((b) => b.sources)).map((s) => ({ "@type": "CreativeWork", name: s.name, url: s.url })) },
         })}
       />
@@ -34,7 +35,8 @@ export default function Borders() {
             <p>
               Six crossings carry nearly every overland trip in and out of Cambodia. Four are open, to Vietnam and Laos. The two to Thailand are suspended. Entry rules and the e-visa: <a href={EVISA_URL}>evisa.gov.kh</a>. Check before you go.
             </p>
-          </header>
+            <Byline updated={latestLiveWaveDate()} sources />
+            </header>
         </div>
       </div>
       <div className="wrap page">

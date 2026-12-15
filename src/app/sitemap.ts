@@ -9,6 +9,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...["/", "/routes", "/destinations", "/borders"].map((p) => ({ url: abs(p), lastModified: index })),
     { url: abs("/trip"), lastModified: STATIC_UPDATED.trip },
     { url: abs("/about"), lastModified: STATIC_UPDATED.about },
+    { url: abs("/authors"), lastModified: STATIC_UPDATED.authors },
+    { url: abs("/contact"), lastModified: STATIC_UPDATED.contact },
+    // /legal and /privacy are noindex: not listed.
     ...liveRouteSlugs().map((s) => ({ url: abs(`/routes/${s}`), lastModified: routeDates(s).modified })),
     ...liveHubIds().map((id) => ({ url: abs(`/destinations/${id}`), lastModified: hubUpdatedDate(id) })),
   ];

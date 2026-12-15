@@ -73,6 +73,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <li>
                   <Link href="/about">How it works</Link>
                 </li>
+                <li>
+                  <Link href="/authors">Author</Link>
+                </li>
+                <li>
+                  <Link href="/contact">Contact</Link>
+                </li>
+                <li>
+                  <Link href="/legal">Legal notice</Link>
+                </li>
+                <li>
+                  <Link href="/privacy">Privacy</Link>
+                </li>
               </ul>
             </div>
           </div>

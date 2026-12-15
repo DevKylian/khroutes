@@ -8,7 +8,7 @@ import { photos } from "@/data/images";
 import { hubUpdatedDate, hubWaveDate, liveHubIds, isLiveHub } from "@/data/rollout";
 import { Photo, RouteList } from "@/components/Cards";
 import { RouteMap } from "@/components/RouteMap";
-import { BeforeYouGo, Breadcrumbs, JsonLd, ThailandLinks } from "@/components/Boxes";
+import { BeforeYouGo, Breadcrumbs, Byline, JsonLd, ThailandLinks } from "@/components/Boxes";
 import { TV } from "@/lib/links";
 
 export const dynamicParams = false;
@@ -54,6 +54,7 @@ export default async function Destination({ params }: { params: Promise<{ id: st
           description: meta.description,
           published: hubWaveDate(p.id),
           modified: hubUpdatedDate(p.id),
+          authored: true,
           extra: {
             primaryImageOfPage: { "@type": "ImageObject", url: abs(`/img/${p.image}-1600.webp`), width: photos[p.image].w, height: photos[p.image].h },
             about: {
@@ -86,6 +87,7 @@ export default async function Destination({ params }: { params: Promise<{ id: st
               </p>
             )}
             <p className="dest-blurb">{p.blurb}</p>
+            <Byline className="r-updated" updated={hubUpdatedDate(p.id)} />
             <ul className="dest-facts">
               <li>
                 <b>{out.length}</b> routes out

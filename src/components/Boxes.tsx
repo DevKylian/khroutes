@@ -4,7 +4,7 @@ import { countryName, type Place } from "@/data/places";
 import { partnerHref, partners, flightPairs, type PartnerId } from "@/data/partners";
 import { sourceList } from "@/data/sources";
 import { SITE } from "@/lib/links";
-import { abs } from "@/lib/seo";
+import { abs, fmtDate } from "@/lib/seo";
 
 /** "Border crossing" box on every international route: both posts, where you change, hours only if sourced, e-visa link. */
 export function BorderBox({ border, flight = false }: { border: Border; flight?: boolean }) {
@@ -92,6 +92,21 @@ export function SourcesNote({ keys }: { keys: string[] }) {
         . Times are typical ranges, not timetables.
       </p>
     </section>
+  );
+}
+
+/** "By Kylian Dev · Updated 15 Dec 2026 · Sources": the author and date of a content page. */
+export function Byline({ updated, sources = false, className = "byline" }: { updated: string; sources?: boolean; className?: string }) {
+  return (
+    <p className={className}>
+      By <Link href="/authors">{SITE.author}</Link> · Updated <time dateTime={updated}>{fmtDate(updated)}</time>
+      {sources && (
+        <>
+          {" · "}
+          <a href="#sources">Sources</a>
+        </>
+      )}
+    </p>
   );
 }
 
