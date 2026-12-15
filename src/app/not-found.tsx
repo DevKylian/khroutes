@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { RouteFinder } from "@/components/RouteFinder";
+
+// Next adds <meta name="robots" content="noindex"> to this page.
+export const metadata: Metadata = { title: { absolute: "Page not found · khroutes" } };
 
 export default function NotFound() {
   return (

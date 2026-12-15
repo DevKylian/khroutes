@@ -18,8 +18,8 @@ export function Scenery() {
     <>
       <div className="hero-photo" data-scene={key}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={key} src={img(key, 1600)} srcSet={`${img(key, 800)} 800w, ${img(key, 1600)} 1600w`}
-          sizes="(max-width: 760px) 100vw, 75vw" alt={photos[key].alt} fetchPriority="high" />
+        <img key={key} src={img(key, 1600)} srcSet={`${img(key, 800)} ${photos[key].w / 2}w, ${img(key, 1600)} ${photos[key].w}w`}
+          sizes="(max-width: 760px) 100vw, 75vw" width={photos[key].w} height={photos[key].h} alt={photos[key].alt} fetchPriority="high" />
       </div>
       <div className="scene-controls">
         <span aria-live="polite">

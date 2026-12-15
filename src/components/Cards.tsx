@@ -106,8 +106,10 @@ export function Photo({ k, size = 1600, className, priority = false, sizes = "10
     <img
       className={className}
       src={img(k, size)}
-      srcSet={`${img(k, 800)} 800w, ${img(k, 1600)} 1600w`}
+      srcSet={`${img(k, 800)} ${Math.round(p.w / 2)}w, ${img(k, 1600)} ${p.w}w`}
       sizes={sizes}
+      width={p.w}
+      height={p.h}
       alt={decorative ? "" : p.alt}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}

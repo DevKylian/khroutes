@@ -2450,7 +2450,16 @@ a.rr-main:hover .rr-names {
   color: var(--brand);
   font-weight: 700;
 }
+.r-updated {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--on-dark-2);
+}
+.r-updated a {
+  color: #fff;
+}
 .srcnote {
+  scroll-margin-top: 90px;
   border-top: 1px solid var(--rule);
   padding-top: 18px;
   font-size: 14px;

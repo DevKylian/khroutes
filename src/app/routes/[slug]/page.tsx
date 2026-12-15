@@ -5,14 +5,15 @@ import { placeById, regions } from "@/data/places";
 import { allRouteSlugs, bordersFor, durationRange, isInternational, journeyBySlug, journeys, km, legBySlug, legsFrom, legsTo, primaryMode, type DirectedLeg, type Journey } from "@/lib/graph";
 import { fmtRange, modeMeta } from "@/lib/format";
 import { headlineModes, journeyTitle, legAnswer, legTitle, modesLabel, modesText, pathModes, pathVia } from "@/lib/answer";
+import { abs, fitDescription, fitTitle, fmtDate, legSourceKeys, pageMeta, routeDates, routeSourceKeys, webPageLd } from "@/lib/seo";
 import { AddToTrip, BookLink, BookPanel } from "@/components/Book";
 import { KhmerName, LegChip, Photo } from "@/components/Cards";
 import { ModeIcon } from "@/components/ModeIcon";
 import { RouteMap } from "@/components/RouteMap";
-import { BorderBox, Breadcrumbs, SourcesNote, ThailandLinks } from "@/components/Boxes";
+import { BorderBox, Breadcrumbs, JsonLd, SourcesNote, ThailandLinks } from "@/components/Boxes";
 import { goUrl, TV } from "@/lib/links";
 import { hubHref, isLiveRoute, routeHref } from "@/data/rollout";
-import { legs as rawLegs } from "@/data/legs";
+import { sourceList } from "@/data/sources";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -24,22 +25,74 @@ const P = (id: string) => placeById.get(id)!;
 const nm = (id: string) => P(id).short ?? P(id).name;
 const touchesThailand = (ids: string[]) => ids.some((id) => P(id).country === "TH");
 const tvLinks = [{ href: TV.bangkok, text: "Bangkok: the city guide" }];
-const legSources = (d: DirectedLeg) => rawLegs.find((l) => (l.a === d.from && l.b === d.to) || (l.a === d.to && l.b === d.from))?.sources ?? [];
+const legSources = legSourceKeys;
+
+/** Title (at most 60 characters: long airport names fall back to short names, then drop the time) and description. */
+function legSeo(d: DirectedLeg) {
+  const a = P(d.from);
+  const b = P(d.to);
+  const m = modesText(d);
+  const t = fmtRange(durationRange(d));
+  const short = `${nm(a.id)} to ${nm(b.id)}`;
+  return {
+    title: fitTitle(legTitle(d), `${short}: ${m}, ${t}`, `${short}: ${m}`, short),
+    description: fitDescription(`${a.name} to ${b.name} by ${m}: ${legAnswer(d)}`, `Where to buy${d.border ? ", the border crossing" : ""}, and live times on 12Go.`, "Typical times come from named, dated sources."),
+  };
+}
+
+function journeySeo(j: Journey) {
+  const p = j.paths[0];
+  const pair = `${j.from.name} to ${j.to.name}`;
+  const modes = pathModes(p).toLowerCase();
+  return {
+    title: fitTitle(journeyTitle(j), `${pair}: ${modes}, ${fmtRange(p.minutes)}`, `${pair}: ${modes}`, pair),
+    description: fitDescription(`No direct trip from ${pair}: ${p.legs.length} legs, ${modes} via ${pathVia(p).join(" and ")}, about ${fmtRange(p.minutes)} of travel.`, "Every leg, with live times on 12Go.", "Typical times come from named sources."),
+  };
+}
+
+function RouteLd({ slug, title, description }: { slug: string; title: string; description: string }) {
+  const { published, modified } = routeDates(slug);
+  const sourceKeys = routeSourceKeys(slug);
+  return (
+    <JsonLd
+      data={webPageLd({
+        path: `/routes/${slug}`,
+        name: title,
+        description,
+        published,
+        modified,
+        extra: {
+          primaryImageOfPage: { "@type": "ImageObject", url: abs(`/routes/${slug}/opengraph-image`), width: 1200, height: 630 },
+          citation: sourceList(sourceKeys).map((s) => ({ "@type": "CreativeWork", name: s.name, url: s.url })),
+        },
+      })}
+    />
+  );
+}
+
+function Updated({ slug }: { slug: string }) {
+  const { modified } = routeDates(slug);
+  const sourceKeys = routeSourceKeys(slug);
+  return (
+    <p className="r-updated">
+      Updated <time dateTime={modified}>{fmtDate(modified)}</time>
+      {sourceList(sourceKeys).length > 0 && (
+        <>
+          {" · "}
+          <a href="#sources">Sources</a>
+        </>
+      )}
+    </p>
+  );
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const d = legBySlug.get(slug);
-  if (d) {
-    const title = legTitle(d);
-    const description = `${P(d.from).name} to ${P(d.to).name} by ${modesText(d)}: ${legAnswer(d)} Where to buy${d.border ? ", the border crossing" : ""}, and live times on 12Go.`;
-    return { title: { absolute: title }, description, alternates: { canonical: `/routes/${slug}` }, openGraph: { title, description, url: `/routes/${slug}` } };
-  }
-  const j = journeyBySlug.get(slug);
-  if (!j) return {};
-  const title = journeyTitle(j);
-  const p = j.paths[0];
-  const description = `No direct trip from ${j.from.name} to ${j.to.name}: it takes ${p.legs.length} legs, ${pathModes(p).toLowerCase()} via ${pathVia(p).join(" and ")}, about ${fmtRange(p.minutes)} of travel. Every leg, with live times on 12Go.`;
-  return { title: { absolute: title }, description, alternates: { canonical: `/routes/${slug}` }, openGraph: { title, description, url: `/routes/${slug}` } };
+  const j = d ? undefined : journeyBySlug.get(slug);
+  if (!d && !j) return {};
+  const { title, description } = d ? legSeo(d) : journeySeo(j!);
+  return pageMeta({ title, description, path: `/routes/${slug}` });
 }
 
 export default async function RoutePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -137,15 +190,18 @@ function LegPage({ d }: { d: DirectedLeg }) {
   const others = d.options.filter((x) => x !== o);
   const brds = bordersFor([d]);
   const crumbRegion = regions[b.region];
+  const srcKeys = [...legSources(d), ...brds.flatMap((x) => x.sources)];
+  const seo = legSeo(d);
 
   return (
     <article className="route">
+      <RouteLd slug={d.slug} title={seo.title} description={seo.description} />
       <div className="r-top">
         <div className="r-bg" aria-hidden>
           <Photo k={b.image} priority decorative />
         </div>
         <div className="wrap">
-          <Breadcrumbs items={[{ name: "Routes", href: "/routes" }, { name: crumbRegion.name, href: b.region === "borders" ? "/borders" : `/destinations#${b.region}` }, { name: `${a.code} → ${b.code}` }]} />
+          <Breadcrumbs path={`/routes/${d.slug}`} items={[{ name: "Routes", href: "/routes" }, { name: crumbRegion.name, href: b.region === "borders" ? "/borders" : `/destinations#${b.region}` }, { name: `${a.code} → ${b.code}` }]} />
           <div className="r-topgrid">
             <header className="r-head">
               <Title from={a.name} to={b.name} fromKm={a.id} toKm={b.id} codes={`${a.code} → ${b.code}`} />
@@ -159,6 +215,7 @@ function LegPage({ d }: { d: DirectedLeg }) {
                   { k: "By", v: modesLabel(d), small: headlineModes(d).length > 1 },
                 ]}
               />
+              <Updated slug={d.slug} />
             </header>
             <aside className="r-book" aria-label="Book">
               <BookPanel from={a.id} to={b.id} src={src} />
@@ -200,7 +257,7 @@ function LegPage({ d }: { d: DirectedLeg }) {
                         <div>
                           <dt>Fare</dt>
                           <dd>
-                            <a href={goUrl(a.id, b.id, { src: `${src}-opt${i + 1}` })} rel="sponsored nofollow noopener" target="_blank">
+                            <a href={goUrl(a.id, b.id, { src: `${src}-opt${i + 1}` })} rel="sponsored nofollow noopener noreferrer" target="_blank">
                               Live on 12Go ↗
                             </a>
                           </dd>
@@ -263,7 +320,7 @@ function LegPage({ d }: { d: DirectedLeg }) {
               </section>
             )}
 
-            <SourcesNote keys={[...legSources(d), ...brds.flatMap((x) => x.sources)]} />
+            <SourcesNote keys={srcKeys} />
           </div>
 
           <div className="r-side">
@@ -353,15 +410,18 @@ function JourneyPage({ j }: { j: Journey }) {
   const related = journeys.filter((x) => isLiveRoute(x.slug) && x.slug !== j.slug && x.slug !== backJ?.slug && (x.from.slug === j.from.slug || x.to.slug === j.to.slug)).slice(0, 6);
   const via = pathVia(best);
   const anyFlight = best.legs.some((l) => primaryMode(l) === "flight");
+  const srcKeys = [...best.legs.flatMap(legSources), ...brds.flatMap((x) => x.sources)];
+  const seo = journeySeo(j);
 
   return (
     <article className="route">
+      <RouteLd slug={j.slug} title={seo.title} description={seo.description} />
       <div className="r-top">
         <div className="r-bg" aria-hidden>
           <Photo k={last.image} priority decorative />
         </div>
         <div className="wrap">
-          <Breadcrumbs items={[{ name: "Routes", href: "/routes" }, { name: regions[last.region].name, href: last.region === "borders" ? "/borders" : `/destinations#${last.region}` }, { name: `${j.from.name} → ${j.to.name}` }]} />
+          <Breadcrumbs path={`/routes/${j.slug}`} items={[{ name: "Routes", href: "/routes" }, { name: regions[last.region].name, href: last.region === "borders" ? "/borders" : `/destinations#${last.region}` }, { name: `${j.from.name} → ${j.to.name}` }]} />
           <div className="r-topgrid">
             <header className="r-head">
               <Title from={j.from.name} to={j.to.name} fromKm={first.id} toKm={last.id} codes={`${first.code} → ${last.code}`} />
@@ -380,6 +440,7 @@ function JourneyPage({ j }: { j: Journey }) {
                 ]}
               />
               <Steps legs={best.legs} />
+              <Updated slug={j.slug} />
             </header>
             <aside className="r-book" aria-label="Book">
               <div className="bookpanel">
@@ -469,7 +530,7 @@ function JourneyPage({ j }: { j: Journey }) {
                 </div>
               </section>
             )}
-            <SourcesNote keys={[...best.legs.flatMap(legSources), ...brds.flatMap((x) => x.sources)]} />
+            <SourcesNote keys={srcKeys} />
           </div>
 
           <div className="r-side">

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { partnerHref, partners, type PartnerId } from "@/data/partners";
-import { Breadcrumbs } from "@/components/Boxes";
+import { Breadcrumbs, JsonLd } from "@/components/Boxes";
+import { fitTitle, ORG_ID, pageMeta, STATIC_UPDATED, webPageLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "How khroutes works",
-  description: "Where the times come from, why there are no prices, how the 12Go button works, and how khroutes earns money.",
-  alternates: { canonical: "/about" },
-};
+const TITLE = fitTitle("How khroutes works");
+const DESC = "Where the travel times come from, why no fares are printed, how the 12Go booking button works, and how khroutes earns money from it.";
+export const metadata: Metadata = pageMeta({ title: TITLE, description: DESC, path: "/about" });
 
 const secondary: { id: PartnerId; q?: string; text: string }[] = [
   { id: "trip-hotels", q: "Phnom Penh", text: "Hotels" },
@@ -20,9 +19,10 @@ const secondary: { id: PartnerId; q?: string; text: string }[] = [
 export default function About() {
   return (
     <>
+      <JsonLd data={webPageLd({ type: "AboutPage", path: "/about", name: TITLE, description: DESC, modified: STATIC_UPDATED.about, extra: { about: { "@id": ORG_ID } } })} />
       <div className="page-top">
         <div className="wrap">
-          <Breadcrumbs items={[{ name: "How it works" }]} />
+          <Breadcrumbs path="/about" items={[{ name: "How it works" }]} />
           <header className="page-head">
             <h1>How khroutes works</h1>
             <p>One question, asked a thousand ways: how do I get from A to B in Cambodia? Each page answers it first, then lets you book.</p>
@@ -55,7 +55,7 @@ export default function About() {
         <ul className="ticks">
           {secondary.map((s) => (
             <li key={s.id}>
-              <a href={partnerHref(s.id, s.q)} rel="sponsored nofollow noopener" target="_blank">
+              <a href={partnerHref(s.id, s.q)} rel="sponsored nofollow noopener noreferrer" target="_blank">
                 {s.text}: {partners[s.id].name} ↗
               </a>
             </li>

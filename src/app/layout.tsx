@@ -8,13 +8,17 @@ import { Logo } from "@/components/Logo";
 import { TripTray } from "@/components/TripTray";
 import { SiteHeader, menuData } from "@/components/SiteHeader";
 import { SITE } from "@/lib/links";
+import { JsonLd } from "@/components/Boxes";
+import { siteGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "khroutes: how to get from A to B in Cambodia", template: "%s · khroutes" },
+  // Every page sets its own absolute title, canonical and Open Graph through pageMeta (src/lib/seo.ts).
+  title: "khroutes: how to get from A to B in Cambodia",
   description: SITE.tagline,
-  openGraph: { siteName: "khroutes", type: "website", locale: "en_US" },
+  openGraph: { siteName: SITE.name, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
+  appleWebApp: { title: SITE.name },
 };
 
 export const viewport: Viewport = { themeColor: "#FFFFFF" };
@@ -24,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <JsonLd data={siteGraph} />
         <a className="skip" href="#main">
           Skip to content
         </a>

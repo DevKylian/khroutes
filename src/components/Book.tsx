@@ -12,7 +12,7 @@ const today = () => new Date().toISOString().slice(0, 10);
  */
 export function BookLink({ from, to, src, date, block = false }: { from: string; to: string; src: string; date?: string; block?: boolean }) {
   return (
-    <a className={`book${block ? " book-block" : ""}`} href={goUrl(from, to, { date, src })} rel="sponsored nofollow noopener" target="_blank">
+    <a className={`book${block ? " book-block" : ""}`} href={goUrl(from, to, { date, src })} rel="sponsored nofollow noopener noreferrer" target="_blank">
       <span className="book-label">Check times &amp; book</span>
       <span className="book-12go">12Go ↗</span>
     </a>

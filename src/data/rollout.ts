@@ -203,6 +203,21 @@ export const isLiveHub = (id: string) => liveHubSet.has(id);
 export const liveRouteSlugs = () => [...liveRouteSet];
 export const liveHubIds = () => [...liveHubSet];
 
+/** Publication date (YYYY-MM-DD) of a route or destination page: its wave's date. */
+export const routeWaveDate = (slug: string) => waves.find((w) => w.routes.includes(slug))?.date;
+export const hubWaveDate = (id: string) => waves.find((w) => w.hubs.includes(id))?.date;
+/** Date of the latest published wave: index pages (home, /routes, /destinations, /borders) change with each wave. */
+export const latestLiveWaveDate = () => liveWaves.reduce((d, w) => (w.date > d ? w.date : d), waves[0].date);
+/**
+ * A destination page lists every route in and out, linked once published: it changes when the
+ * hub goes live and again with each wave that publishes one of its routes.
+ */
+export const hubUpdatedDate = (id: string) => {
+  const own = hubWaveDate(id) ?? waves[0].date;
+  const touching = liveWaves.filter((w) => w.routes.some((s) => s.startsWith(`${id}-to-`) || s.endsWith(`-to-${id}`))).map((w) => w.date);
+  return [own, ...touching].reduce((a, b) => (b > a ? b : a));
+};
+
 /** A route page link, or undefined while it is not published. */
 export const routeHref = (slug: string) => (isLiveRoute(slug) ? `/routes/${slug}` : undefined);
 /** True once at least one destination page of the region is published. */

@@ -4,6 +4,7 @@ import { countryName, type Place } from "@/data/places";
 import { partnerHref, partners, flightPairs, type PartnerId } from "@/data/partners";
 import { sourceList } from "@/data/sources";
 import { SITE } from "@/lib/links";
+import { abs } from "@/lib/seo";
 
 /** "Border crossing" box on every international route: both posts, where you change, hours only if sourced, e-visa link. */
 export function BorderBox({ border, flight = false }: { border: Border; flight?: boolean }) {
@@ -59,7 +60,7 @@ export function BeforeYouGo({ place }: { place: Place }) {
       <ul>
         {items.map((it, i) => (
           <li key={i}>
-            <a href={partnerHref(it.id, it.q)} rel="sponsored nofollow noopener" target="_blank">
+            <a href={partnerHref(it.id, it.q)} rel="sponsored nofollow noopener noreferrer" target="_blank">
               <span>{it.text}</span>
               <small>{partners[it.id].name} ↗</small>
             </a>
@@ -76,7 +77,7 @@ export function SourcesNote({ keys }: { keys: string[] }) {
   const list = sourceList(keys);
   if (!list.length) return null;
   return (
-    <section className="srcnote">
+    <section className="srcnote" id="sources">
       <h2>Sources</h2>
       <p>
         {list.map((s, i) => (
@@ -95,7 +96,7 @@ export function SourcesNote({ keys }: { keys: string[] }) {
 }
 
 /** Breadcrumbs + BreadcrumbList JSON-LD. */
-export function Breadcrumbs({ items }: { items: { name: string; href?: string }[] }) {
+export function Breadcrumbs({ items, path }: { items: { name: string; href?: string }[]; /** this page's path, for the JSON-LD @id */ path: string }) {
   return (
     <>
       <nav aria-label="Breadcrumb">
@@ -112,6 +113,7 @@ export function Breadcrumbs({ items }: { items: { name: string; href?: string }[
         data={{
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
+          "@id": `${abs(path)}#breadcrumb`,
           itemListElement: [{ name: "Home", href: "/" }, ...items].map((i, n) => ({
             "@type": "ListItem",
             position: n + 1,

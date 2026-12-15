@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { placeById, places, regions } from "@/data/places";
 import { borders } from "@/data/borders";
@@ -12,10 +13,14 @@ import { Photo } from "@/components/Cards";
 import { BookLink } from "@/components/Book";
 import { ModeIcon } from "@/components/ModeIcon";
 import { JsonLd } from "@/components/Boxes";
-import { hubHref, isLiveHub, liveRouteSlugs, routeHref } from "@/data/rollout";
+import { hubHref, isLiveHub, latestLiveWaveDate, liveRouteSlugs, routeHref } from "@/data/rollout";
 import { SITE } from "@/lib/links";
 import { sources } from "@/data/sources";
 import type { ImageKey } from "@/data/images";
+import { pageMeta, webPageLd } from "@/lib/seo";
+
+const TITLE = "khroutes: how to get from A to B in Cambodia";
+export const metadata: Metadata = pageMeta({ title: TITLE, description: SITE.tagline, path: "/" });
 
 // The hero already shows Angkor Wat: cards that end in Siem Reap get another Angkor photo.
 const alt: Partial<Record<ImageKey, ImageKey[]>> = { "angkor-wat": ["angkor-sunrise", "angkor-gate", "angkor-aerial"] };
@@ -98,7 +103,7 @@ export default function Home() {
   ];
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url, description: SITE.tagline }} />
+      <JsonLd data={webPageLd({ path: "/", name: TITLE, description: SITE.tagline, modified: latestLiveWaveDate() })} />
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-text">

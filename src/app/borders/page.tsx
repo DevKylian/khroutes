@@ -3,23 +3,32 @@ import Link from "next/link";
 import { borders, EVISA_URL } from "@/data/borders";
 import { countryName } from "@/data/places";
 import { directedLegs, journeys } from "@/lib/graph";
-import { routeHref } from "@/data/rollout";
-import { Breadcrumbs, SourcesNote, ThailandLinks } from "@/components/Boxes";
+import { latestLiveWaveDate, routeHref } from "@/data/rollout";
+import { fitTitle, pageMeta, webPageLd } from "@/lib/seo";
+import { sourceList } from "@/data/sources";
+import { Breadcrumbs, JsonLd, SourcesNote, ThailandLinks } from "@/components/Boxes";
 import { RouteList } from "@/components/Cards";
 import { TV } from "@/lib/links";
 
-export const metadata: Metadata = {
-  title: "Cambodia's land borders: Vietnam, Laos and Thailand",
-  description: "The six land crossings out of Cambodia: Bavet, Prek Chak, Kaam Samnor and Trapeang Kriel are open; Poipet and Cham Yeam, to Thailand, are suspended. Where you change bus, and the routes through each.",
-  alternates: { canonical: "/borders" },
-};
+const TITLE = fitTitle("Cambodia's land borders: Vietnam, Laos and Thailand");
+const DESC = "The six land crossings out of Cambodia: four open to Vietnam and Laos, the two to Thailand suspended. Where you change bus, and the routes through each.";
+export const metadata: Metadata = pageMeta({ title: TITLE, description: DESC, path: "/borders" });
 
 export default function Borders() {
   return (
     <>
+      <JsonLd
+        data={webPageLd({
+          path: "/borders",
+          name: TITLE,
+          description: DESC,
+          modified: latestLiveWaveDate(),
+          extra: { citation: sourceList(borders.flatMap((b) => b.sources)).map((s) => ({ "@type": "CreativeWork", name: s.name, url: s.url })) },
+        })}
+      />
       <div className="page-top">
         <div className="wrap">
-          <Breadcrumbs items={[{ name: "Borders" }]} />
+          <Breadcrumbs path="/borders" items={[{ name: "Borders" }]} />
           <header className="page-head">
             <h1>Land borders</h1>
             <p>

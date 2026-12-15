@@ -1,7 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "khroutes",
-  "main": ".open-next/worker.js",
+  // worker.ts wraps .open-next/worker.js: www/http redirect, noindex off the main domain, security headers.
+  "main": "worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -19,7 +20,8 @@
   },
   "observability": { "enabled": true }
   // Uncomment once khroutes.com has been added to this Cloudflare account (Websites → Add a domain).
-  // Until then `npm run deploy` publishes on the workers.dev URL only.
+  // Until then `npm run deploy` publishes on the workers.dev URL only (served with X-Robots-Tag: noindex).
+  // www.khroutes.com is answered by worker.ts with a single 301 to https://khroutes.com.
   // ,"routes": [
   //   { "pattern": "khroutes.com", "custom_domain": true },
   //   { "pattern": "www.khroutes.com", "custom_domain": true }

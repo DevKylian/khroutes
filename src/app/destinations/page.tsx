@@ -2,22 +2,38 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { places, regions, countryName, type RegionId } from "@/data/places";
 import { legsFrom } from "@/lib/graph";
-import { hubHref } from "@/data/rollout";
+import { hubHref, latestLiveWaveDate } from "@/data/rollout";
+import { abs, fitTitle, pageMeta, webPageLd } from "@/lib/seo";
 import { Photo } from "@/components/Cards";
-import { Breadcrumbs } from "@/components/Boxes";
+import { Breadcrumbs, JsonLd } from "@/components/Boxes";
 
-export const metadata: Metadata = {
-  title: "Places: towns, islands, airports and borders",
-  description: "Every place on khroutes, by region: Phnom Penh and the Mekong, Siem Reap and Angkor, the northwest, the south coast and islands, the northeast, and across the borders.",
-  alternates: { canonical: "/destinations" },
-};
+const TITLE = fitTitle("Places: towns, islands, airports and borders");
+const DESC = "Every place on khroutes by region: Phnom Penh and the Mekong, Siem Reap and Angkor, the south coast and islands, the northeast, and across the borders.";
+export const metadata: Metadata = pageMeta({ title: TITLE, description: DESC, path: "/destinations" });
 
 export default function Destinations() {
+  const live = places.filter((p) => hubHref(p.id));
   return (
     <>
+      <JsonLd
+        data={webPageLd({
+          type: "CollectionPage",
+          path: "/destinations",
+          name: TITLE,
+          description: DESC,
+          modified: latestLiveWaveDate(),
+          extra: {
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: live.length,
+              itemListElement: live.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(hubHref(p.id)!), name: p.name })),
+            },
+          },
+        })}
+      />
       <div className="page-top">
         <div className="wrap">
-          <Breadcrumbs items={[{ name: "Destinations" }]} />
+          <Breadcrumbs path="/destinations" items={[{ name: "Destinations" }]} />
           <header className="page-head">
             <h1>Destinations</h1>
             <p>Towns, islands, airports and the cities across the borders, by region. Each place lists every route in and out.</p>

@@ -1,0 +1,23 @@
+# Workers Static Assets: headers for the files served without running the worker
+# (/_next/static, /img, /logo, icons). Pages and dynamic routes get theirs in worker.ts.
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Frame-Options: SAMEORIGIN
+
+# Hashed file names: kept one year.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photos and logos: 30 days.
+/img/*
+  Cache-Control: public, max-age=2592000
+/logo/*
+  Cache-Control: public, max-age=2592000
+
+# Copies of the site on workers.dev (production and preview URLs): never indexed.
+https://:name.:account.workers.dev/*
+  X-Robots-Tag: noindex, nofollow

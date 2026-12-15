@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
-import { liveHubIds, liveRouteSlugs } from "@/data/rollout";
-import { SITE } from "@/lib/links";
+import { hubUpdatedDate, latestLiveWaveDate, liveHubIds, liveRouteSlugs } from "@/data/rollout";
+import { abs, routeDates, STATIC_UPDATED } from "@/lib/seo";
 
-/** Published pages only (src/data/rollout.ts). */
+/** Published pages only (src/data/rollout.ts), each with the date it last changed (not the build date). */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const index = latestLiveWaveDate();
   return [
-    ...["", "/routes", "/destinations", "/borders", "/trip", "/about"].map((p) => ({ url: `${SITE.url}${p}`, lastModified: now })),
-    ...liveRouteSlugs().map((s) => ({ url: `${SITE.url}/routes/${s}`, lastModified: now })),
-    ...liveHubIds().map((id) => ({ url: `${SITE.url}/destinations/${id}`, lastModified: now })),
+    ...["/", "/routes", "/destinations", "/borders"].map((p) => ({ url: abs(p), lastModified: index })),
+    { url: abs("/trip"), lastModified: STATIC_UPDATED.trip },
+    { url: abs("/about"), lastModified: STATIC_UPDATED.about },
+    ...liveRouteSlugs().map((s) => ({ url: abs(`/routes/${s}`), lastModified: routeDates(s).modified })),
+    ...liveHubIds().map((id) => ({ url: abs(`/destinations/${id}`), lastModified: hubUpdatedDate(id) })),
   ];
 }

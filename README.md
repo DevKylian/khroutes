@@ -51,7 +51,7 @@ Aperçu de tout le site, toutes vagues publiées : `ROLLOUT_DATE=all npm run bui
 
 ## Affiliation
 
-Tous les liens sortants passent par `/go/...` : réponse **302**, `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow`, `/go/` interdit dans `robots.txt`. Côté page : `rel="sponsored nofollow noopener"` et `target="_blank"`.
+Tous les liens sortants passent par `/go/...` : réponse **302**, `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow`, `/go/` interdit dans `robots.txt`. Côté page : `rel="sponsored nofollow noopener noreferrer"` et `target="_blank"`.
 
 - **12Go** (seul partenaire transport) : `https://12go.asia/en/travel/<from>/<to>?date=YYYY-MM-DD&z=17003608&sub_id=khroutes-<page>`.
   - `z` vient de `wrangler.jsonc` → `vars.TWELVEGO_PARTNER_ID`, avec la même valeur en repli dans le code ; `TWELVEGO_BASE` donne l’hôte.
@@ -96,6 +96,31 @@ Le lien `/go` construit `https://12go.asia/en/travel/<from>/<to>` à partir de l
 - Vague 1 : 10 décembre 2026, 36 pages (25 trajets, 5 destinations, 6 pages fixes).
 - Ensuite chaque mardi, 10 à 12 pages, du 15 décembre 2026 au 2 février 2027 ; le nord-est en dernier. 121 pages au total.
 
+## SEO, GEO et hébergement
+
+Règles appliquées par le code (vérifiées par un crawl des 121 pages, toutes vagues publiées) :
+
+| Point | Où |
+| --- | --- |
+| Titre ≤ 60 caractères (« · khroutes » seulement s’il tient ; noms courts des aéroports sinon), description 110–160, canonical absolu, `og:url`, `og:locale` `en_US`, carte Twitter avec image 1200×630 | `src/lib/seo.ts` (`fitTitle`, `fitDescription`, `pageMeta`) |
+| JSON-LD : `Organization` + `WebSite` une seule fois (layout), chaque page en `WebPage` / `CollectionPage` + `ItemList` / `AboutPage` reliée par `@id`, `BreadcrumbList` partout sauf l’accueil, `citation` = sources citées, `Place` sur les destinations. Le planificateur est un `WebPage`, pas un `WebApplication` (Google exige des avis, on n’en invente pas) | `src/lib/seo.ts`, pages |
+| « Updated » visible sur chaque trajet : la plus tardive entre la date de la vague et la dernière lecture d’une de ses sources, donc jamais avant la publication. Même date dans le sitemap et le JSON-LD | `routeDates` dans `src/lib/seo.ts` |
+| Sitemap : pages publiées seulement, `lastmod` = vraie date de changement (vague, sources), pas la date du build. `/about` et `/trip` : `STATIC_UPDATED` à mettre à jour quand leur texte change | `src/app/sitemap.ts` |
+| robots.txt : tout ouvert sauf `/go/`, robots IA nommés (GPTBot, ClaudeBot, PerplexityBot…), lien vers le sitemap | `src/app/robots.ts` |
+| `/llms.txt` (plan du site) et `/llms-full.txt` (réponse, options, où acheter, sources de chaque trajet publié), en `noindex` | `src/lib/llms.ts` |
+| Images : `width`/`height` réels (CLS ≈ 0), WebP 800 et 1600, `lazy` sauf l’image du haut | `src/data/images.ts`, `Photo` |
+| Liens d’affiliation : `rel="sponsored nofollow noopener noreferrer"`, mention de commission à côté | `Book.tsx`, `Boxes.tsx` |
+| Manifest, favicon SVG, apple-touch-icon, `theme-color` | `src/app/manifest.ts`, `icon.svg`, `apple-icon.png` |
+
+`worker.ts` enveloppe le worker d’OpenNext (`wrangler.jsonc` → `main`) :
+
+- un seul **301** vers `https://khroutes.com` pour `www.` et pour `http://` (chemin et paramètres gardés) ;
+- `X-Robots-Tag: noindex, nofollow` sur tout autre hôte (workers.dev, URL de preview) ;
+- `X-Robots-Tag: noindex` sur les payloads RSC (`?_rsc=`, `text/x-component`), qui dupliqueraient chaque page en texte ;
+- HTML `Cache-Control: public, max-age=0, must-revalidate` ; en-têtes de sécurité (HSTS, nosniff, Referrer-Policy, Permissions-Policy, X-Frame-Options).
+
+Les fichiers statiques (`/_next/static`, `/img`, `/logo`) sont servis sans passer par le worker : leurs en-têtes sont dans `public/_headers` (1 an pour `/_next/static`, 30 jours pour les images, mêmes en-têtes de sécurité, `noindex` sur `*.workers.dev`).
+
 ## Cloudflare
 
 - `wrangler.jsonc` : worker `khroutes`, vars `TWELVEGO_PARTNER_ID` et `TWELVEGO_BASE`.
@@ -113,7 +138,9 @@ Le lien `/go` construit `https://12go.asia/en/travel/<from>/<to>` à partir de l
 
 1. `npx wrangler login` puis `npm run deploy`.
 2. Ajouter khroutes.com à Cloudflare, décommenter les routes de `wrangler.jsonc`, redéployer.
-3. Search Console : créer la propriété, envoyer `https://khroutes.com/sitemap.xml`.
+3. Search Console : créer la propriété, envoyer `https://khroutes.com/sitemap.xml`, puis demander l’indexation des pages principales. Bing Webmaster Tools : importer depuis Search Console (ChatGPT search s’appuie largement sur l’index de Bing).
+   - Cloudflare, dans la zone khroutes.com : laisser **Always Use HTTPS** désactivé (sinon `http://www.` fait deux redirections ; `worker.ts` fait les deux en une) et vérifier **Security → Bots** : « Block AI bots » et le robots.txt géré par Cloudflare doivent être désactivés, sinon les robots IA sont bloqués ou robots.txt est réécrit.
+   - Tester 2–3 types de pages (trajet, destination, `/routes`) dans le test des résultats enrichis de Google et sur validator.schema.org.
 4. Déclarer khroutes.com dans l’espace partenaire 12Go (même `z=17003608`) et tester au clic les slugs ci-dessus.
 5. Après une à deux semaines, remplir `position12go` dans `src/data/priority.ts`.
 6. Déployer le jour de chaque vague (`ROLLOUT.md`).

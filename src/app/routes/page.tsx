@@ -3,14 +3,13 @@ import { directedLegs, durationRange, isInternational, journeys, legModes, prima
 import { placeById, regions, type RegionId } from "@/data/places";
 import { fmtRange, modeMeta } from "@/lib/format";
 import { RouteIndex, type IndexRow } from "@/components/RouteIndex";
-import { Breadcrumbs } from "@/components/Boxes";
-import { isLiveRoute } from "@/data/rollout";
+import { Breadcrumbs, JsonLd } from "@/components/Boxes";
+import { abs, fitTitle, pageMeta, webPageLd } from "@/lib/seo";
+import { isLiveRoute, latestLiveWaveDate } from "@/data/rollout";
 
-export const metadata: Metadata = {
-  title: "All routes in Cambodia, A to Z",
-  description: "Every published bus, minivan, train, boat and flight route on khroutes, plus multi-leg trips and border crossings, searchable by place, code or mode.",
-  alternates: { canonical: "/routes" },
-};
+const TITLE = fitTitle("All routes in Cambodia, A to Z");
+const DESC = "Every published bus, minivan, train, boat and flight route on khroutes, plus multi-leg trips and border crossings, searchable by place, code or mode.";
+export const metadata: Metadata = pageMeta({ title: TITLE, description: DESC, path: "/routes" });
 
 export default function RoutesIndex() {
   const rows: IndexRow[] = [
@@ -58,9 +57,25 @@ export default function RoutesIndex() {
   const used = new Set(rows.map((r) => r.region));
   return (
     <>
+      <JsonLd
+        data={webPageLd({
+          type: "CollectionPage",
+          path: "/routes",
+          name: TITLE,
+          description: DESC,
+          modified: latestLiveWaveDate(),
+          extra: {
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: rows.length,
+              itemListElement: rows.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/routes/${r.slug}`), name: `${r.from} to ${r.to}` })),
+            },
+          },
+        })}
+      />
       <div className="page-top">
         <div className="wrap">
-          <Breadcrumbs items={[{ name: "Routes" }]} />
+          <Breadcrumbs path="/routes" items={[{ name: "Routes" }]} />
           <header className="page-head">
             <h1>All routes, A to Z</h1>
             <p>
