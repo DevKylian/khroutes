@@ -49,8 +49,8 @@ Règles : chaque durée, fréquence, opérateur, horaire de frontière et fait s
 | `vietnamtourism-ht-pq` | [Vietnam Tourism: Hà Tiên to Phú Quốc](https://www.vietnamtourism.com/en/transport/ha-tien-phu-quoc) | — | 2026-12-03 | ha-tien ↔ phu-quoc |
 | `vietnamcoracle-boat` | [Vietnam Coracle: Vietnam to Cambodia by boat](https://www.vietnamcoracle.com/vietnam-to-cambodia-by-boat/) | — | 2026-12-10 | phnom-penh ↔ chau-doc, frontière Kaam Samnor |
 | `northvietnam-pp-mdk` | [north-vietnam.com: Phnom Penh to Mondulkiri](https://north-vietnam.com/phnom-penh-to-mondulkiri/) | 2026-04 | 2026-12-10 | phnom-penh ↔ sen-monorom |
-| `kep-cambodia` | [kep-cambodia.com: Rabbit Island](https://kep-cambodia.com/mainpages/rabbit-island-kep.html) | — | 2026-12-10 | kep ↔ koh-tonsay |
-| `lonelyplanet-tonsay` | [Lonely Planet: Koh Tonsay](https://www.lonelyplanet.com/cambodia/kep/attractions/koh-tonsay/a/poi-sig/1382629/355893) | — | 2026-12-10 | kep ↔ koh-tonsay |
+| `kep-cambodia` | [kep-cambodia.com: Rabbit Island](https://kep-cambodia.com/kep-activities/rabbit-island/) | — | 2026-12-17 | kep ↔ koh-tonsay |
+| `lonelyplanet-tonsay` | [Lonely Planet: Koh Tonsay](https://www.lonelyplanet.com/points-of-interest/koh-tonsay/1382629) | — | 2026-12-17 | kep ↔ koh-tonsay |
 | `govuk-cambodia` | [GOV.UK foreign travel advice: Cambodia](https://www.gov.uk/foreign-travel-advice/cambodia/safety-and-security) | 2026-11-18 | 2026-12-10 | bangkok ↔ siem-reap-airport, sihanoukville ↔ koh-rong, sihanoukville ↔ koh-rong-samloem, frontière Poipet, frontière Cham Yeam |
 | `govuk-thailand` | [GOV.UK foreign travel advice: Thailand](https://www.gov.uk/foreign-travel-advice/thailand/warnings-and-insurance) | — | 2026-12-10 | frontière Poipet, frontière Cham Yeam |
 | `khmertimes-border` | [Khmer Times: Poipet–Aranyaprathet checkpoint remains closed](https://www.khmertimeskh.com/501907515/poipet-aranyaprathet-border-checkpoint-remains-closed-thai-navy-tells-public/) | — | 2026-12-10 | frontière Poipet |
