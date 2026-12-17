@@ -11,6 +11,11 @@ import { SITE } from "@/lib/links";
 import { JsonLd } from "@/components/Boxes";
 import { siteGraph } from "@/lib/seo";
 
+// Audience measurement (our own tracker, trackseo). The site key is public: it ends up in the
+// HTML served anyway, so it lives here in the clear rather than in a build-time variable.
+const TRACKSEO_SCRIPT = "https://trackseo.kyliandev.fr/s.js";
+const TRACKSEO_SITE = "tk_l_13LMw5K60r";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   // Every page sets its own absolute title, canonical and Open Graph through pageMeta (src/lib/seo.ts).
@@ -96,6 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         <TripTray />
+        <script defer src={TRACKSEO_SCRIPT} data-site={TRACKSEO_SITE} />
       </body>
     </html>
   );
