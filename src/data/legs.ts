@@ -244,9 +244,21 @@ export const legs: Leg[] = [
   },
   {
     a: "kep", b: "koh-tonsay",
-    options: [{ modes: ["ferry"], label: "Boat from Kep pier", minutes: [20, 30] }],
-    buy: ["Tickets at the pier, or through hotels in Kep."],
-    tips: ["Agree the return time with the boat before you go: there is no fixed published timetable."],
+    options: [
+      {
+        modes: ["ferry"],
+        label: "Scheduled boat",
+        minutes: [20, 30],
+        frequency: "2 a day from Kep (09:00, 13:00), back at 15:00 or 16:00",
+        note: "From Rabbit Island Pier, on the Kep mainland. Private boats can also be hired at the ticket office.",
+      },
+    ],
+    buy: ["Return tickets at the Koh Tonsay boat ticket office on Rabbit Island Pier, or through guesthouses in Kep."],
+    tips: ["Check which boat back your ticket is for when you buy it: times can change, so confirm them at the pier."],
+    reverse: {
+      buy: ["The boat back is part of the return ticket bought in Kep."],
+      tips: ["Boats back leave at 15:00 or 16:00: check which one your ticket is for."],
+    },
     sources: ["kep-cambodia", "lonelyplanet-tonsay"],
   },
 
