@@ -1,0 +1,32 @@
+// PREPRODUCTION — fichier genere par hermes-seo-os bin/site-ci.py
+// Worker separe, meme code que la production : il vit sur son adresse .workers.dev,
+// sans route de domaine et sans tache planifiee (les crons ne tournent qu'en production).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "khroutes-preprod",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "khroutes-preprod"
+    }
+  ],
+  "vars": {
+    "TWELVEGO_PARTNER_ID": "17003608",
+    "TWELVEGO_BASE": "https://12go.asia"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}

@@ -1,0 +1,77 @@
+name: Deploy Cloudflare
+
+# Un push sur main construit et deploie la production (worker khroutes).
+# Un push sur preprod construit et deploie la preproduction (worker khroutes-preprod, sur son
+# adresse .workers.dev, sans domaine).
+# Lancement manuel (Actions -> Deploy Cloudflare -> Run workflow) : « both » deploie les deux,
+# « prod » ou « preprod » n'en deploie qu'un.
+# Fichier pose par hermes-seo-os bin/site-ci.py : ne pas editer a la main.
+
+on:
+  push:
+    branches:
+      - main
+      - preprod
+  workflow_dispatch:
+    inputs:
+      cible:
+        description: "Que deployer ?"
+        type: choice
+        default: both
+        options:
+          - both
+          - prod
+          - preprod
+
+concurrency:
+  group: deploy-cloudflare-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prod:
+    name: Production
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && (github.event.inputs.cible == 'both' || github.event.inputs.cible == 'prod'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Installer les dependances
+        run: npm ci --no-audit --no-fund
+      - name: Construire le site
+        run: npx --no-install opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion
+      - name: Deployer en production
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  preprod:
+    name: Preprod
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/preprod') ||
+      (github.event_name == 'workflow_dispatch' && (github.event.inputs.cible == 'both' || github.event.inputs.cible == 'preprod'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'preprod' || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Installer les dependances
+        run: npm ci --no-audit --no-fund
+      - name: Construire le site
+        run: npx --no-install opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion
+      - name: Deployer en preprod
+        run: npx wrangler deploy -c wrangler.preprod.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
