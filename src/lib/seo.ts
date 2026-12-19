@@ -96,6 +96,9 @@ export const siteGraph = {
   ],
 };
 
+/** Date-only strings ("2026-12-15") become full ISO 8601 date-times: Google's ProfilePage check wants a time. */
+export const isoDateTime = (d: string) => (/T\d{2}:\d{2}/.test(d) ? d : `${d}T00:00:00+00:00`);
+
 /** The page node: WebPage (or a subtype) linked to the site, the publisher and the breadcrumb. */
 export function webPageLd({ type = "WebPage", path, name, description, published, modified, authored = false, extra = {} }: { type?: string | string[]; path: string; name: string; description: string; published?: string; modified?: string; /** content page: credit the author */ authored?: boolean; extra?: Record<string, unknown> }) {
   return {
@@ -110,8 +113,8 @@ export function webPageLd({ type = "WebPage", path, name, description, published
     publisher: { "@id": ORG_ID },
     ...(authored ? { author: { "@id": PERSON_ID } } : {}),
     ...(path !== "/" ? { breadcrumb: { "@id": `${abs(path)}#breadcrumb` } } : {}),
-    ...(published ? { datePublished: published } : {}),
-    ...(modified ? { dateModified: modified } : {}),
+    ...(published ? { datePublished: isoDateTime(published) } : {}),
+    ...(modified ? { dateModified: isoDateTime(modified) } : {}),
     ...extra,
   };
 }
