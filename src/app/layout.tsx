@@ -19,7 +19,7 @@ const TRACKSEO_SITE = "tk_l_13LMw5K60r";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   // Every page sets its own absolute title, canonical and Open Graph through pageMeta (src/lib/seo.ts).
-  title: "khroutes: how to get from A to B in Cambodia",
+  title: "Khroutes: how to get from A to B in Cambodia",
   description: SITE.tagline,
   openGraph: { siteName: SITE.name, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },

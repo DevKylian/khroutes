@@ -19,7 +19,7 @@ import { sources } from "@/data/sources";
 import type { ImageKey } from "@/data/images";
 import { pageMeta, webPageLd } from "@/lib/seo";
 
-const TITLE = "khroutes: how to get from A to B in Cambodia";
+const TITLE = "Khroutes: how to get from A to B in Cambodia";
 export const metadata: Metadata = pageMeta({ title: TITLE, description: SITE.tagline, path: "/" });
 
 // The hero already shows Angkor Wat: cards that end in Siem Reap get another Angkor photo.
