@@ -5,6 +5,8 @@ name: Deploy Cloudflare
 # adresse .workers.dev, sans domaine).
 # Lancement manuel (Actions -> Deploy Cloudflare -> Run workflow) : « both » deploie les deux,
 # « prod » ou « preprod » n'en deploie qu'un.
+# Un declencheur planifie se leve a 05:00 UTC le jour de chaque vague
+# (publication par vagues, src/data/rollout.ts) et deploie la production.
 # Fichier pose par hermes-seo-os bin/site-ci.py : ne pas editer a la main.
 
 on:
@@ -12,6 +14,14 @@ on:
     branches:
       - main
       - preprod
+  schedule:
+    - cron: "0 5 22 12 *"   # vague du 2026-12-22
+    - cron: "0 5 29 12 *"   # vague du 2026-12-29
+    - cron: "0 5 5 1 *"   # vague du 2027-01-05
+    - cron: "0 5 12 1 *"   # vague du 2027-01-12
+    - cron: "0 5 19 1 *"   # vague du 2027-01-19
+    - cron: "0 5 26 1 *"   # vague du 2027-01-26
+    - cron: "0 5 2 2 *"   # vague du 2027-02-02
   workflow_dispatch:
     inputs:
       cible:
@@ -32,7 +42,7 @@ jobs:
     name: Production
     if: >-
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'workflow_dispatch' && (github.event.inputs.cible == 'both' || github.event.inputs.cible == 'prod'))
+      (github.event_name == 'workflow_dispatch' && (github.event.inputs.cible == 'both' || github.event.inputs.cible == 'prod')) || github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +56,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Construire le site
         run: npx --no-install opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion
+        env:
+          SITE_ENV: production
       - name: Deployer en production
         run: npx wrangler deploy
         env:
