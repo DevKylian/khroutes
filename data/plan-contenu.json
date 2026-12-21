@@ -1,0 +1,305 @@
+{
+  "site": "khroutes.com",
+  "principe": "Pages questions : repondre a la question, puis renvoyer vers les trajets et destinations.",
+  "source": "DataForSEO SERP + People Also Ask (2026-12-21)",
+  "maj": "2026-12-21",
+  "pages": [
+    {
+      "slug": "/is-cambodia-safe",
+      "kind": "question",
+      "mot_cle": "is cambodia safe for tourists",
+      "volume": 110,
+      "titre": "Is Cambodia safe for tourists?",
+      "angle": "Ce qu'il faut savoir avant de partir : securite, arnaques courantes, zones a eviter et reflexes utiles.",
+      "plan": [
+        "The short answer",
+        "Is Cambodia safe right now?",
+        "Scams and things to watch for",
+        "Roads, night buses and driving",
+        "Health and insurance"
+      ],
+      "faq": [
+        "Is it safe to travel to Cambodia right now?",
+        "What to avoid in Phnom Penh?",
+        "Is Cambodia safe for solo travellers?",
+        "What should I be careful of in Cambodia?"
+      ],
+      "liens": [
+        "/destinations/siem-reap",
+        "/destinations/phnom-penh",
+        "/trip"
+      ],
+      "statut": "todo",
+      "socle": "Aucune page de ce genre n'existe encore sur ce site : cree d'abord le socle des pages questions. Ajoute une route dynamique a la racine (app/[slug]/page.tsx, comme sur ~/projects/vietroutes : memes conventions, generateStaticParams sur les slugs, generateMetadata, canonical, JSON-LD FAQPage + Article, ou une section /questions/[slug] si le depot l'impose). Cree un fichier de contenu dedie (src/content/questions/... ou src/data/questions.ts au plus proche du style du depot), le registre qui liste les pages, l'ajout au sitemap (app/sitemap.ts) et a llms.txt s'il existe. Structure de page : carte reponse en tete (la reponse en une phrase + 3 faits cles), puis les sections, puis la FAQ. Les 'liens' ci-dessous sont les pages trajets/destinations du site a mettre en avant (cartes ou encadres 'Pour y aller') : ce sont les pages de conversion, chaque page question doit y renvoyer clairement. Au moins trois pages existantes du site doivent aussi pointer vers la nouvelle (destinations, routes, listes). Ensuite ecris la page demandee."
+    },
+    {
+      "slug": "/is-cambodia-expensive",
+      "kind": "question",
+      "mot_cle": "is cambodia expensive",
+      "volume": 10,
+      "titre": "Is Cambodia expensive or cheap?",
+      "angle": "Le vrai cout d'un voyage au Cambodge : par jour, par poste, et ce qui fait grimper la facture.",
+      "plan": [
+        "The short answer",
+        "What a day costs",
+        "Where the money goes",
+        "How to spend less",
+        "What a week costs"
+      ],
+      "faq": [
+        "Is Cambodia cheap or expensive?",
+        "Is $100 a lot in Cambodia?",
+        "How much does a night in Siem Reap cost?",
+        "Is Cambodia cheaper than Thailand?"
+      ],
+      "liens": [
+        "/trip",
+        "/destinations/siem-reap",
+        "/destinations/koh-rong"
+      ],
+      "statut": "todo"
+    },
+    {
+      "slug": "/how-many-days-in-cambodia",
+      "kind": "question",
+      "mot_cle": "how many days in cambodia",
+      "volume": 0,
+      "titre": "How many days do you need in Cambodia?",
+      "angle": "7 jours, 10 jours ou deux semaines : ce que tu peux voir selon le temps dont tu disposes.",
+      "plan": [
+        "The short answer",
+        "7 days: Siem Reap and Phnom Penh",
+        "10 to 14 days: add the coast",
+        "Three weeks: the full loop",
+        "The route that fits your dates"
+      ],
+      "faq": [
+        "Is 7 days enough for Cambodia?",
+        "How many days do I need for Siem Reap?",
+        "How many days in Koh Rong?",
+        "What is the best route through Cambodia?"
+      ],
+      "liens": [
+        "/trip",
+        "/destinations/siem-reap",
+        "/destinations/koh-rong",
+        "/destinations/battambang"
+      ],
+      "statut": "todo"
+    },
+    {
+      "slug": "/angkor-wat-ticket-price",
+      "kind": "question",
+      "mot_cle": "angkor wat ticket price",
+      "volume": 10,
+      "titre": "Angkor Wat ticket price and what a pass covers",
+      "angle": "Le prix des pass d'Angkor, ce qu'ils incluent, et comment eviter de payer pour rien.",
+      "plan": [
+        "The short answer",
+        "How much a pass costs",
+        "What each pass covers",
+        "Where to buy tickets",
+        "What is worth the early start"
+      ],
+      "faq": [
+        "How much does it cost to visit Angkor Wat?",
+        "What does a 3-day Angkor Wat pass include?",
+        "Should I buy Angkor Wat tickets in advance?",
+        "Is it free to visit Angkor Wat after 5:30?"
+      ],
+      "liens": [
+        "/destinations/siem-reap"
+      ],
+      "statut": "todo"
+    },
+    {
+      "slug": "/koh-rong-or-koh-rong-samloem",
+      "kind": "question",
+      "mot_cle": "koh rong or koh rong samloem",
+      "volume": 0,
+      "titre": "Koh Rong or Koh Rong Samloem: which island to pick",
+      "angle": "Deux iles voisines, deux ambiances : plages, fete, ferry et ou dormir.",
+      "plan": [
+        "The short answer",
+        "Koh Rong: what it is like",
+        "Koh Rong Samloem: what it is like",
+        "How to get there",
+        "Which one for you"
+      ],
+      "faq": [
+        "What is better, Koh Rong or Koh Rong Samloem?",
+        "Is Koh Rong a party island?",
+        "Is Koh Rong Samloem expensive?",
+        "How do I get to Koh Rong?"
+      ],
+      "liens": [
+        "/destinations/koh-rong",
+        "/routes/sihanoukville-to-koh-rong",
+        "/routes/sihanoukville-to-koh-rong-samloem"
+      ],
+      "statut": "todo"
+    },
+    {
+      "slug": "/is-battambang-worth-visiting",
+      "kind": "question",
+      "mot_cle": "is battambang worth visiting",
+      "volume": 10,
+      "titre": "Is Battambang worth visiting?",
+      "angle": "La deuxieme ville du pays, ses temples et sa campagne : ce qu'elle ajoute a un itineraire et comment y aller.",
+      "plan": [
+        "The short answer",
+        "What there is to see in Battambang",
+        "Is it worth the detour?",
+        "How to get to Battambang",
+        "How long to stay"
+      ],
+      "faq": [
+        "Is Battambang worth visiting?",
+        "How do I get from Siem Reap to Battambang?",
+        "How much is a taxi from Siem Reap to Battambang?",
+        "Is Battambang safe?"
+      ],
+      "liens": [
+        "/destinations/battambang",
+        "/routes/siem-reap-to-battambang",
+        "/routes/phnom-penh-to-battambang"
+      ],
+      "statut": "todo"
+    },
+    {
+      "slug": "/is-sihanoukville-worth-visiting",
+      "kind": "question",
+      "mot_cle": "is sihanoukville worth visiting",
+      "volume": 10,
+      "titre": "Is Sihanoukville worth visiting?",
+      "angle": "Le port du sud : ce qu'il est devenu, ce qu'il reste a voir, et pourquoi on y passe souvent pour prendre le ferry.",
+      "plan": [
+        "The short answer",
+        "What Sihanoukville is like now",
+        "Is it worth a stop?",
+        "Getting to Sihanoukville",
+        "Where to go next"
+      ],
+      "faq": [
+        "Is Sihanoukville worth going to?",
+        "Is there a train from Phnom Penh to Sihanoukville?",
+        "Why do travellers skip Sihanoukville?",
+        "How to get to Koh Rong from Sihanoukville?"
+      ],
+      "liens": [
+        "/destinations/sihanoukville",
+        "/routes/phnom-penh-to-sihanoukville",
+        "/routes/sihanoukville-to-koh-rong"
+      ],
+      "statut": "todo"
+    },
+    {
+      "slug": "/cambodia-visa",
+      "kind": "question",
+      "mot_cle": "cambodia visa on arrival",
+      "volume": 390,
+      "titre": "Cambodia visa: e-visa or visa on arrival?",
+      "angle": "Les options pour entrer au Cambodge, ce qu'elles coutent, ou les demander et combien de temps prevoir.",
+      "plan": [
+        "The short answer",
+        "Visa on arrival",
+        "e-visa",
+        "Who needs a visa",
+        "What to have ready at the border"
+      ],
+      "faq": [
+        "How does a US citizen get a visa for Cambodia?",
+        "How much does a Cambodia e-visa cost?",
+        "Does a US citizen need a visa for Cambodia?",
+        "How far in advance can I apply for an e-visa?"
+      ],
+      "liens": [
+        "/trip",
+        "/destinations/phnom-penh",
+        "/destinations/siem-reap"
+      ],
+      "statut": "todo"
+    },
+    {
+      "slug": "/is-kampot-worth-visiting",
+      "kind": "question",
+      "mot_cle": "is kampot worth visiting",
+      "volume": 0,
+      "titre": "Is Kampot worth visiting?",
+      "angle": "Kampot, le poivre et la riviere : ce que la ville vaut, ou dormir et comment y aller.",
+      "plan": [
+        "The short answer",
+        "Why Kampot is worth it",
+        "What to do around Kampot",
+        "How to get to Kampot",
+        "Kampot or Kep"
+      ],
+      "faq": [
+        "Is Kampot worth visiting?",
+        "What is there to do in Kampot?",
+        "How do I get from Phnom Penh to Kampot?",
+        "Is Kampot near Kep?"
+      ],
+      "liens": [
+        "/destinations/kampot",
+        "/routes/phnom-penh-to-kampot",
+        "/routes/kampot-to-kep"
+      ],
+      "statut": "todo"
+    },
+    {
+      "slug": "/best-time-to-visit-cambodia",
+      "kind": "question",
+      "mot_cle": "best time to visit cambodia",
+      "volume": 0,
+      "titre": "Best time to visit Cambodia",
+      "angle": "Saison seche, saison des pluies, chaleur : le bon mois selon la region.",
+      "plan": [
+        "The short answer",
+        "Dry season (November to March)",
+        "Hot season (April, May)",
+        "Rainy season (June to October)",
+        "Month-by-month pick"
+      ],
+      "faq": [
+        "What is the best month to visit Cambodia?",
+        "When is the rainy season in Cambodia?",
+        "Is Siem Reap worth visiting in the rain?",
+        "What is the cheapest time to go?"
+      ],
+      "liens": [
+        "/trip",
+        "/destinations/siem-reap",
+        "/destinations/koh-rong"
+      ],
+      "statut": "todo"
+    },
+    {
+      "slug": "/is-cambodia-worth-visiting",
+      "kind": "question",
+      "mot_cle": "is cambodia worth visiting",
+      "volume": 0,
+      "titre": "Is Cambodia worth visiting?",
+      "angle": "Angkor, le Mekong, les iles : ce qui rend le Cambodge unique et a qui le pays convient.",
+      "plan": [
+        "The short answer",
+        "Why Cambodia is worth it",
+        "What to see on a first trip",
+        "How much time you need",
+        "Where to start"
+      ],
+      "faq": [
+        "Is Cambodia worth visiting?",
+        "Is Cambodia nicer than Thailand?",
+        "Is 7 days enough for Cambodia?",
+        "What is the best time to visit Cambodia?"
+      ],
+      "liens": [
+        "/trip",
+        "/destinations/siem-reap",
+        "/destinations/phnom-penh"
+      ],
+      "statut": "todo"
+    }
+  ]
+}
