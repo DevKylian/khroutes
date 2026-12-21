@@ -51,15 +51,18 @@ export function RouteMap({ highlight, focus, hub, width = 420, ratio = 0.78, lab
   const emph = hub ?? highlight[highlight.length - 1]?.to;
 
   const fs = 13.5 * u;
+  const minor = others.map((p) => ({ p, xy: project(p.lng, p.lat) }));
   const labels = placeLabels(
-    ids
+    [...ids
       .map((id, i) => ({ id, p: placeById.get(id)!, x: pts[i][0], y: pts[i][1] }))
       .sort((a, b) => (a.id === emph ? -1 : b.id === emph ? 1 : a.y - b.y))
       .map(({ id, p, x, y }) => {
         const name = p.short ?? p.name;
         return { id, x, y, w: (p.code.length + 1) * 8.4 * u + name.length * 7.2 * u, h: 18 * u, prefer: (x > cx + w * 0.15 ? "end" : "start") as "start" | "end" };
       }),
-    ids.map((_, i) => ({ x: pts[i][0], y: pts[i][1], r: 8 * u })),
+      ...minor.map(({ p, xy }) => ({ id: p.id, x: xy[0], y: xy[1], w: p.code.length * 7 * u, h: 14 * u, prefer: "start" as const, optional: true })),
+    ],
+    [...ids.map((_, i) => ({ x: pts[i][0], y: pts[i][1], r: 8 * u })), ...minor.map(({ xy }) => ({ x: xy[0], y: xy[1], r: 4 * u }))],
     11 * u,
     { x0: x0 + 4 * u, x1: x0 + w - 4 * u, y0: y0 + 4 * u, y1: y0 + h - 4 * u },
   );
@@ -86,18 +89,20 @@ export function RouteMap({ highlight, focus, hub, width = 420, ratio = 0.78, lab
         const [x, y] = project(g.lng, g.lat);
         return <rect key={g.id} x={x - 3.5 * u} y={y - 3.5 * u} width={7 * u} height={7 * u} className={`rm-gate${g.status === "suspended" ? " is-closed" : ""}`} style={{ strokeWidth: 1.2 * u }} />;
       })}
-      {others.map((p) => {
-        const [x, y] = project(p.lng, p.lat);
+      {minor.map(({ p, xy }) => {
+        const l = labels.find((q) => q.id === p.id);
         return (
           <g key={p.id} className="rm-other">
-            <circle cx={x} cy={y} r={2.6 * u} />
-            <text x={x + 6 * u} y={y + 3.5 * u} style={{ fontSize: 10.5 * u }}>
-              {p.code}
-            </text>
+            <circle cx={xy[0]} cy={xy[1]} r={2.6 * u} />
+            {l && (
+              <text x={l.tx - 5 * u * (l.anchor === "start" ? 1 : -1)} y={l.ty} textAnchor={l.anchor} style={{ fontSize: 10.5 * u }}>
+                {p.code}
+              </text>
+            )}
           </g>
         );
       })}
-      {labels.map((l) => {
+      {labels.filter((l) => ids.includes(l.id)).map((l) => {
         const p = placeById.get(l.id)!;
         return (
           <g key={l.id} className={`rm-pt${l.id === emph ? " is-end" : ""}`}>

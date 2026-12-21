@@ -37,7 +37,10 @@ export function legAnswer(d: DirectedLeg) {
   const o = d.options.find((x) => !x.seasonal) ?? d.options[0];
   const m = primaryMode(o);
   const freq = o.frequency ? ` ${cap(o.frequency)}.` : "";
-  return `${cap(o.label ?? modeMeta[m].label)}, ${fmtRange(o.minutes)}.${freq}`;
+  const mine = fmtRange(o.minutes);
+  const all = fmtRange(durationRange(d));
+  const span = all === mine ? "" : `, ${all} across all options`;
+  return `${cap(o.label ?? modeMeta[m].label)}, ${mine}${span}.${freq}`;
 }
 
 /** "Bus or minivan" */
