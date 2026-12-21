@@ -44,7 +44,7 @@ export default function About() {
 
         <h2>Borders</h2>
         <p>
-          Every international route has a &ldquo;Border crossing&rdquo; box: the two posts, where you change vehicle, and the opening hours only when a source publishes them. We do not give visa advice: the official e-visa site is <a href="https://www.evisa.gov.kh/">evisa.gov.kh</a>. Check it before you go. See <Link href="/borders">all six land borders</Link>.
+          Every international route has a &ldquo;Border crossing&rdquo; box: the two posts, where you change vehicle, and the opening hours only when a source publishes them. We do not give visa advice: the official e-visa site is <a href="https://www.evisa.gov.kh/">evisa.gov.kh</a>. Check it before you go. See <Link href="/borders">all six land borders</Link>, and <Link href="/is-cambodia-safe">is Cambodia safe for tourists</Link> for what to know before you travel.
         </p>
 
         <h2>How khroutes earns money</h2>

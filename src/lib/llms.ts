@@ -10,6 +10,7 @@ import { bordersFor, directedLegs, durationRange, journeys, legsFrom, primaryMod
 import { fmtRange, modeMeta } from "./format";
 import { legAnswer, modesText, pathModes, pathVia } from "./answer";
 import { hubHref, isLiveRoute, routeHref } from "@/data/rollout";
+import { questions } from "@/data/questions";
 import { SITE } from "./links";
 import { abs, routeDates, routeSourceKeys } from "./seo";
 
@@ -37,6 +38,10 @@ export function llmsTxt() {
     `- [Trip planner](${abs("/trip")}): chain legs and book each one on 12Go`,
     `- [Author](${abs("/authors")}): ${SITE.author}, who researches and writes every page`,
     `- [Contact](${abs("/contact")}): ${SITE.email}, for corrections`,
+    "",
+    "## Questions",
+    "",
+    ...questions.map((q) => `- [${q.h1}](${abs(`/${q.slug}`)}): ${q.answer}`),
     "",
     "## Routes",
     "",

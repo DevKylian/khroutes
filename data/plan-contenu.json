@@ -29,8 +29,9 @@
         "/destinations/phnom-penh",
         "/trip"
       ],
-      "statut": "todo",
-      "socle": "Aucune page de ce genre n'existe encore sur ce site : cree d'abord le socle des pages questions. Ajoute une route dynamique a la racine (app/[slug]/page.tsx, comme sur ~/projects/vietroutes : memes conventions, generateStaticParams sur les slugs, generateMetadata, canonical, JSON-LD FAQPage + Article, ou une section /questions/[slug] si le depot l'impose). Cree un fichier de contenu dedie (src/content/questions/... ou src/data/questions.ts au plus proche du style du depot), le registre qui liste les pages, l'ajout au sitemap (app/sitemap.ts) et a llms.txt s'il existe. Structure de page : carte reponse en tete (la reponse en une phrase + 3 faits cles), puis les sections, puis la FAQ. Les 'liens' ci-dessous sont les pages trajets/destinations du site a mettre en avant (cartes ou encadres 'Pour y aller') : ce sont les pages de conversion, chaque page question doit y renvoyer clairement. Au moins trois pages existantes du site doivent aussi pointer vers la nouvelle (destinations, routes, listes). Ensuite ecris la page demandee."
+      "statut": "done",
+      "socle": "Aucune page de ce genre n'existe encore sur ce site : cree d'abord le socle des pages questions. Ajoute une route dynamique a la racine (app/[slug]/page.tsx, comme sur ~/projects/vietroutes : memes conventions, generateStaticParams sur les slugs, generateMetadata, canonical, JSON-LD FAQPage + Article, ou une section /questions/[slug] si le depot l'impose). Cree un fichier de contenu dedie (src/content/questions/... ou src/data/questions.ts au plus proche du style du depot), le registre qui liste les pages, l'ajout au sitemap (app/sitemap.ts) et a llms.txt s'il existe. Structure de page : carte reponse en tete (la reponse en une phrase + 3 faits cles), puis les sections, puis la FAQ. Les 'liens' ci-dessous sont les pages trajets/destinations du site a mettre en avant (cartes ou encadres 'Pour y aller') : ce sont les pages de conversion, chaque page question doit y renvoyer clairement. Au moins trois pages existantes du site doivent aussi pointer vers la nouvelle (destinations, routes, listes). Ensuite ecris la page demandee.",
+      "publie": "2026-12-21"
     },
     {
       "slug": "/is-cambodia-expensive",

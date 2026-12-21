@@ -54,6 +54,9 @@ export default function Destinations() {
             );
           })}
         </ul>
+        <p className="dest-around">
+          First trip? Read <Link href="/is-cambodia-safe">is Cambodia safe for tourists</Link> before you book.
+        </p>
         {(Object.keys(regions) as RegionId[]).map((r) => (
           <section key={r} id={r} className="region">
             <div className="region-head">
