@@ -3934,3 +3934,129 @@ a.pl-codes:hover {
 @media (max-width: 900px) {
   .site-head { background: white; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* ── Question pages ─────────────────────────────────────────────────── */
+a.btn { text-decoration: none; }
+.btn-brand { background: var(--brand); color: #fff; border: 1.5px solid var(--brand); min-height: 46px; padding: 9px 18px; white-space: nowrap; }
+.btn-brand:hover, a:hover > .btn-brand, .q-place:hover .btn-brand { background: var(--brand-2); border-color: var(--brand-2); }
+.q-hero { min-height: clamp(460px,42vw,580px); }
+.q-hero .dest-hero-inner { padding-bottom: 92px; }
+.q-hero .dest-photo::after { background: linear-gradient(0deg,#120e0be6 0%,#120e0b8c 45%,#120e0b40 100%), linear-gradient(90deg,#120e0bc7 0%,#120e0b80 45%,transparent 80%); }
+.q-hero .dest-head { max-width: 800px; }
+.q-answer {
+  position: relative;
+  z-index: 2;
+  margin-top: -52px;
+  padding: 32px 36px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--brand);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-2);
+}
+.q-answer-text { font-family: var(--display); font-weight: 700; font-size: clamp(22px,2.4vw,32px); line-height: 1.22; letter-spacing: -.025em; max-width: 32em; margin-bottom: 22px; }
+.q-facts { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.q-facts li { padding: 16px 18px; background: var(--bg-2); border-radius: 14px; font-weight: 500; line-height: 1.45; }
+.q-answer-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.q-main section { scroll-margin-top: 20px; }
+.q-main section > p { font-size: 17.5px; line-height: 1.7; color: var(--ink-2); margin-bottom: 16px; max-width: 68ch; }
+.q-main p a { color: var(--brand); font-weight: 600; }
+.q-photo { aspect-ratio: 2.3; border-radius: var(--r-lg); overflow: hidden; background: var(--bg-3); margin-bottom: 18px; }
+.q-photo img { width: 100%; height: 100%; object-fit: cover; }
+.q-tips { list-style: none; display: grid; gap: 14px; }
+.q-tips li { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 18px; padding: 22px; background: #fff; border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 3px 12px #362b1f08; }
+.q-tip-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--brand-soft); color: var(--brand); }
+.q-tips h3 { margin-bottom: 6px; }
+.q-tips p { margin: 0; color: var(--ink-2); line-height: 1.65; }
+/* route promoted under a section */
+.q-promo {
+  display: grid;
+  grid-template-columns: 200px minmax(0,1fr) auto;
+  gap: 22px;
+  align-items: center;
+  margin-top: 20px;
+  padding-right: 22px;
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.q-promo:hover { border-color: #d7ac98; box-shadow: 0 6px 20px #59311b0d; }
+.q-promo-img { align-self: stretch; position: relative; min-height: 150px; }
+.q-promo-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.q-promo-body { display: flex; flex-direction: column; gap: 4px; padding: 18px 0; min-width: 0; }
+.q-promo-meta { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.q-promo-meta svg { color: var(--mc); flex-shrink: 0; }
+.q-promo-name { font-family: var(--display); font-weight: 700; font-size: 23px; line-height: 1.15; letter-spacing: -.025em; }
+.q-promo-text { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+/* FAQ accordion */
+.q-faq { display: grid; gap: 12px; }
+.q-faq details { background: #fff; border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 3px 12px #362b1f08; transition: border-color .2s; }
+.q-faq details:hover, .q-faq details[open] { border-color: #d7ac98; }
+.q-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 20px 22px; cursor: pointer; list-style: none; }
+.q-faq summary::-webkit-details-marker { display: none; }
+.q-faq summary h3 { line-height: 1.25; }
+.q-faq summary::after { content: "+"; flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-size: 22px; line-height: 1; }
+.q-faq details[open] summary::after { content: "–"; background: var(--brand); color: #fff; }
+.q-faq details > p { margin: 0; padding: 0 74px 22px 22px; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+/* side column */
+.q-side { display: flex; flex-direction: column; gap: 24px; margin-bottom: 56px; align-self: start; position: sticky; top: calc(var(--head-h) + 20px); }
+.q-side .mapcard { margin: 0; }
+.q-toc { border: 1px solid var(--rule); border-radius: 18px; padding: 20px 22px 14px; background: #fff; }
+.q-toc h2, .q-plan h2 { font-size: 20px; margin-bottom: 8px; }
+.q-toc ul { list-style: none; }
+.q-toc a { display: block; padding: 6px 0; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink-2); text-decoration: none; }
+.q-toc a:hover { color: var(--brand); text-decoration: underline; }
+.q-plan { padding: 22px; border-radius: 18px; background: var(--night); color: #fff; }
+.q-plan p { color: var(--on-dark); margin-bottom: 16px; }
+/* route and destination cards */
+.q-band { padding: 64px 0; }
+.q-places { list-style: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.q-place { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--rule); border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 3px 12px #362b1f08; transition: box-shadow .3s var(--ease); }
+.q-place:hover { box-shadow: var(--sh-2); }
+.q-place-img { position: relative; aspect-ratio: 2; background: var(--bg-3); }
+.q-place-img img { width: 100%; height: 100%; object-fit: cover; }
+.q-place-body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 22px 24px 24px; }
+.q-place h3 { font-size: 28px; }
+.q-place h3 a { text-decoration: none; }
+.q-place h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.q-place p { margin: 10px 0 16px; color: var(--ink-2); }
+.q-modes { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: auto 0 20px; }
+.q-modes li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: var(--bg-2); font-size: 14px; font-weight: 600; }
+.q-modes span { color: var(--ink-2); }
+@media (min-width: 641px) and (max-width: 1100px) {
+  .q-axes .axis:last-child:nth-child(3) { grid-column: 1/-1; display: grid; grid-template-columns: 39% 1fr; }
+  .q-axes .axis:last-child:nth-child(3) .axis-media { aspect-ratio: auto; }
+  .q-axes .axis:last-child:nth-child(3) img { position: absolute; inset: 0; }
+  .q-promo { grid-template-columns: 170px minmax(0,1fr); row-gap: 0; }
+  .q-promo-img { grid-row: 1 / span 2; }
+  .q-promo-body { padding-bottom: 12px; }
+  .q-promo .btn { grid-column: 2; justify-self: start; margin-bottom: 18px; }
+}
+@media (max-width: 900px) {
+  .q-side { position: static; }
+  .q-toc { display: none; }
+  .q-facts { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .q-band { padding: 48px 0; }
+}
+@media (max-width: 640px) {
+  .q-hero .dest-hero-inner { padding-top: 24px; padding-bottom: 76px; }
+  .q-hero .dest-blurb { font-size: 17px; }
+  .q-answer { padding: 24px 20px; }
+  .q-answer-acts .btn { flex: 1 1 100%; justify-content: center; }
+  .q-photo { aspect-ratio: 1.6; }
+  .q-tips li { grid-template-columns: 42px minmax(0,1fr); gap: 14px; padding: 18px 16px; }
+  .q-tip-ic { width: 42px; height: 42px; }
+  .q-main section > p { font-size: 17px; }
+  .q-promo { grid-template-columns: minmax(0,1fr); gap: 0; padding: 0; }
+  .q-promo-img { aspect-ratio: 1.9; min-height: 0; }
+  .q-promo-body { padding: 18px; }
+  .q-promo .btn { margin: 0 18px 18px; justify-content: center; }
+  .q-faq summary { padding: 16px; gap: 12px; }
+  .q-faq details > p { padding: 0 16px 18px; }
+  .q-places { grid-template-columns: minmax(0,1fr); }
+  .q-place-body { padding: 18px 18px 20px; }
+  .q-place .btn-brand { align-self: stretch; justify-content: center; }
+}

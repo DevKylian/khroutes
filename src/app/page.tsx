@@ -3,15 +3,12 @@ import Link from "next/link";
 import { placeById, places, regions } from "@/data/places";
 import { borders } from "@/data/borders";
 import { priority } from "@/data/priority";
-import { durationRange, journeyBySlug, legBySlug, legsFrom, primaryMode } from "@/lib/graph";
-import { fmtRange, modeMeta } from "@/lib/format";
-import { legAnswer } from "@/lib/answer";
+import { journeyBySlug, legBySlug, legsFrom } from "@/lib/graph";
 import { Scenery } from "@/components/Scenery";
 import { RouteFinder } from "@/components/RouteFinder";
 import { NetworkMap } from "@/components/NetworkMap";
 import { Photo } from "@/components/Cards";
-import { BookLink } from "@/components/Book";
-import { ModeIcon } from "@/components/ModeIcon";
+import { AxisCard, routeSummary } from "@/components/AxisCard";
 import { JsonLd } from "@/components/Boxes";
 import { hubHref, isLiveHub, latestLiveWaveDate, liveRouteSlugs, routeHref } from "@/data/rollout";
 import { SITE } from "@/lib/links";
@@ -30,54 +27,7 @@ const pickImage = (used: Set<ImageKey>, k: ImageKey) => {
   return pick;
 };
 
-function AxisCard({ slugs, label, image }: { slugs: [string, string]; label: string; image?: ImageKey }) {
-  const slug = slugs.find((s) => routeHref(s)) ?? slugs[0];
-  const href = routeHref(slug);
-  const d = legBySlug.get(slug);
-  const j = journeyBySlug.get(slug);
-  const from = d ? placeById.get(d.from)! : placeById.get(j!.paths[0].legs[0].from)!;
-  const to = d ? placeById.get(d.to)! : placeById.get(j!.paths[0].legs[j!.paths[0].legs.length - 1].to)!;
-  const m = d ? primaryMode(d) : primaryMode(j!.paths[0].legs[0]);
-  const time = d ? fmtRange(durationRange(d)) : fmtRange(j!.paths[0].minutes);
-  const answer = d ? legAnswer(d) : `${j!.paths[0].legs.map((l) => modeMeta[primaryMode(l)].label).join(" + ")}, ${time}.`;
-  const firstLeg = d ?? j!.paths[0].legs[0];
-  return (
-    <li className={`axis mode-${m}`}>
-      <div className="axis-media">
-        <Photo k={image ?? to.image} size={800} sizes="(max-width: 640px) 90vw, (max-width: 1100px) 50vw, 33vw" decorative />
-        <span className="axis-badge">
-          <ModeIcon mode={m} size={15} />
-          {modeMeta[m].label}
-        </span>
-      </div>
-      <div className="axis-body">
-        <div className="axis-top">
-          <span className="axis-codes">
-            {from.code} → {to.code}
-          </span>
-          <span className="axis-time num">{time}</span>
-        </div>
-        <h3 className="axis-title">{href ? <Link href={href}>{label}</Link> : label}</h3>
-        <p className="axis-answer">{answer}</p>
-        <div className="axis-acts">
-          {href && (
-            <Link href={href} className="axis-more" tabIndex={-1} aria-hidden>
-              View route →
-            </Link>
-          )}
-          <BookLink from={firstLeg.from} to={firstLeg.to} src={`home-axis-${slug}`} />
-        </div>
-      </div>
-    </li>
-  );
-}
-
-const axisTo = (slugs: [string, string]) => {
-  const slug = slugs.find((s) => routeHref(s)) ?? slugs[0];
-  const d = legBySlug.get(slug);
-  const j = journeyBySlug.get(slug);
-  return d ? placeById.get(d.to)! : placeById.get(j!.paths[0].legs[j!.paths[0].legs.length - 1].to)!;
-};
+const axisSlug = (slugs: [string, string]) => slugs.find((s) => routeHref(s)) ?? slugs[0];
 
 export default function Home() {
   const usedImages = new Set<ImageKey>(["angkor-wat"]);
@@ -139,7 +89,7 @@ export default function Home() {
           </div>
           <ul className="axes">
             {priority.map((ax) => (
-              <AxisCard key={ax.label} slugs={ax.slugs} label={ax.label} image={ax.slugs[0] === "bangkok-to-siem-reap" ? "bangkok-wat-arun" : pickImage(usedImages, axisTo(ax.slugs).image)} />
+              <AxisCard key={ax.label} slug={axisSlug(ax.slugs)} src={`home-axis-${axisSlug(ax.slugs)}`} label={ax.label} image={ax.slugs[0] === "bangkok-to-siem-reap" ? "bangkok-wat-arun" : pickImage(usedImages, routeSummary(axisSlug(ax.slugs)).to.image)} />
             ))}
           </ul>
         </div>
