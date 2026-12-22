@@ -116,6 +116,73 @@ export const questions: Question[] = [
       { href: "/trip", label: "Trip planner", text: "Chain your legs and book each one." },
     ],
   },
+  {
+    slug: "is-cambodia-expensive",
+    title: "Is Cambodia expensive or cheap? What drives the cost",
+    h1: "Is Cambodia expensive or cheap?",
+    description: "Is Cambodia expensive or cheap? What a day is made of, where the money goes, what pushes the bill up, and how to spend less on transport and islands.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    answer: "Cheap on the ground, dearer where you choose comfort, islands and speed: the bill depends on how you travel more than on the country.",
+    facts: ["Transport and where you sleep set most of the bill", "Islands and last-minute tickets cost more", "Booking ahead and travelling by day keeps it down"],
+    intro: "Is Cambodia expensive? Not by default. It is a country where a plain trip stays modest and a trip of boats, flights and island beds does not. We have no verified price list to quote, so this page shows what a day is made of and what moves the total, then sends you to the live fares.",
+    image: "pp-riverside",
+    sections: [
+      {
+        h: "The short answer",
+        p: [
+          "Cambodia is cheap or expensive depending on three choices: how you get between towns, where you sleep, and whether you head for the islands. A traveller on daytime buses and simple rooms and one on flights and beachfront bungalows are not on the same trip.",
+          "We do not print a price here that we have not checked. Fares change with the season and the operator, so the figure that counts is the one on the booking page the day you buy.",
+        ],
+      },
+      {
+        h: "What a day costs",
+        image: "angkor-wat",
+        tips: [
+          { h: "A bed", icon: "night", p: "The room is the line that varies most. A guesthouse in a town such as [Siem Reap](/destinations/siem-reap) and a room on an island are priced very differently, and island rooms are the ones that fill up first in the dry months." },
+          { h: "Getting around town", icon: "fare", p: "Agree the tuk-tuk price before it moves, or use Grab or PassApp so the fare is on the screen. A driver who takes you somewhere else first is what makes a short ride expensive." },
+          { h: "Getting between towns", icon: "bus", p: "A day with a bus or van in it costs more than a day without one. Daytime services are the cheaper way to cover the country, and the [Phnom Penh to Siem Reap](/routes/phnom-penh-to-siem-reap) page compares the options." },
+        ],
+      },
+      {
+        h: "Where the money goes",
+        image: "koh-rong-sunset",
+        tips: [
+          { h: "Transport", icon: "ticket", p: "Tickets are the biggest fixed cost of a route trip, and they are the part you can compare before you leave. Each leg on this site shows the options side by side, with the fare live at booking." },
+          { h: "Boats and islands", icon: "boat", p: "Reaching an island needs a boat, often after a bus, and some boats only run part of the year. Add the boat, the pier transfer and island prices, and a few days on [Koh Rong](/destinations/koh-rong) cost more than the same days inland." },
+          { h: "Extras that add up", icon: "fare", p: "The tuk-tuk to a pier or a station is often not in the ticket. Count it when you compare, and leave time so you are not paying for a rushed ride." },
+        ],
+        route: { slug: "phnom-penh-to-koh-rong", image: "koh-rong-sunset" },
+      },
+      {
+        h: "How to spend less",
+        tips: [
+          { h: "Book ahead", icon: "ticket", p: "Buy bus and boat tickets online ahead or at the operator's office. It also saves you from the ride that costs more because someone offered it at the kerb." },
+          { h: "Travel by day", icon: "bus", p: "A daytime bus avoids paying for a night bed on arrival and is safer than the road after dark. Check the timetable of the leg before you plan around it." },
+          { h: "Do not rush the islands", icon: "boat", p: "Boats are cancelled in storms, and a missed sailing means another night. Allow a spare day in the plan, and keep the island stay to the days you want it for." },
+        ],
+      },
+      {
+        h: "What a week costs",
+        p: [
+          "A week is a handful of nights and two or three legs. A typical first week runs Phnom Penh, Siem Reap and one stop on the coast, so the total is mostly three or four tickets plus the beds in between.",
+          "Chain the legs in the [trip planner](/trip) to see the whole route at once, then price each leg on its booking page. Adding the island, or swapping a bus for a flight, is what changes the number most.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Is Cambodia cheap or expensive?", a: "Cheap for a plain trip on daytime buses and simple rooms, dearer once you add islands, flights and last-minute tickets. Transport and beds decide most of the bill." },
+      { q: "Is $100 a lot in Cambodia?", a: "It depends on the day. We have no verified figure to say what it buys, so check the live fare for each ticket and the going rate for the room you want. A day with a long transfer or an island boat takes far more of it than a day in one town." },
+      { q: "How much does a night in Siem Reap cost?", a: "We do not publish room prices, because they change with the season and the type of room. Compare a few guesthouses before you book, and note that the town is the base for the temples of Angkor, so rooms are easy to find." },
+      { q: "Is Cambodia cheaper than Thailand?", a: "We have no side-by-side prices to give you. What we can say is that the two land crossings to Thailand are suspended, so a trip between them means a flight, which is a cost to count on any combined plan." },
+    ],
+    routes: [{ slug: "phnom-penh-to-siem-reap", image: "angkor-aerial" }, { slug: "phnom-penh-to-koh-rong", image: "koh-rong-sunset" }, { slug: "sihanoukville-to-koh-rong" }],
+    go: [
+      { href: "/destinations/siem-reap", label: "Siem Reap", text: "The town for the temples of Angkor: buses, boats and the airport." },
+      { href: "/destinations/koh-rong", label: "Koh Rong", text: "The island reached by boat from Sihanoukville." },
+      { href: "/trip", label: "Trip planner", text: "Chain your legs and book each one." },
+    ],
+  },
 ];
 
 export const questionBySlug = new Map(questions.map((q) => [q.slug, q]));
