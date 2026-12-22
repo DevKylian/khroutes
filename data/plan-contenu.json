@@ -2,7 +2,7 @@
   "site": "khroutes.com",
   "principe": "Pages questions : repondre a la question, puis renvoyer vers les trajets et destinations.",
   "source": "DataForSEO SERP + People Also Ask (2026-12-21)",
-  "maj": "2026-12-21",
+  "maj": "2026-12-22",
   "pages": [
     {
       "slug": "/is-cambodia-safe",
@@ -58,7 +58,8 @@
         "/destinations/siem-reap",
         "/destinations/koh-rong"
       ],
-      "statut": "todo"
+      "statut": "done",
+      "publie": "2026-12-22"
     },
     {
       "slug": "/how-many-days-in-cambodia",
