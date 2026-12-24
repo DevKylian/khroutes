@@ -183,6 +183,70 @@ export const questions: Question[] = [
       { href: "/trip", label: "Trip planner", text: "Chain your legs and book each one." },
     ],
   },
+  {
+    slug: "how-many-days-in-cambodia",
+    title: "How many days in Cambodia? 7, 10 or 14 days compared",
+    h1: "How many days do you need in Cambodia?",
+    description: "How many days in Cambodia do you need? What fits in 7 days, 10 to 14 days and three weeks: Siem Reap, Phnom Penh, the coast, and the route for your dates.",
+    published: "2026-12-24",
+    updated: "2026-12-24",
+    answer: "A week covers Siem Reap and Phnom Penh; ten days to two weeks adds the coast; three weeks lets you do the full loop without rushing.",
+    facts: ["7 days: Siem Reap and Phnom Penh", "10 to 14 days: add Kampot, Kep or an island", "Three weeks: Battambang and the full loop"],
+    intro: "How many days in Cambodia is enough? It depends on how much of the country you want, because the distances between towns eat more time than the sights do. Here is what fits in a week, in ten days to two weeks, and in three weeks.",
+    image: "angkor-sunrise",
+    sections: [
+      {
+        h: "The short answer",
+        p: [
+          "Seven days is enough for the two headline stops: the temples of Angkor and the capital. Ten to fourteen days lets you add the south coast. Three weeks is what you need to string the whole country together without a bus every other morning.",
+          "Count the travel days as days. Each leg between towns takes a good part of a day, and island legs add a boat, so a plan with too many stops is a plan of seat time.",
+        ],
+      },
+      {
+        h: "7 days: Siem Reap and Phnom Penh",
+        image: "angkor-wat",
+        p: [
+          "A week fits two bases. Spend the larger share in [Siem Reap](/destinations/siem-reap), the town for the temples of Angkor, and the rest in [Phnom Penh](/destinations/phnom-penh), then link them with one leg.",
+          "That leg is the one most visitors take: [Phnom Penh to Siem Reap](/routes/phnom-penh-to-siem-reap) compares the options. Fly in to one city and out of the other, and you avoid doubling back.",
+        ],
+        route: { slug: "phnom-penh-to-siem-reap", image: "angkor-aerial" },
+      },
+      {
+        h: "10 to 14 days: add the coast",
+        image: "koh-rong-sunset",
+        p: [
+          "With ten days or more, add the south. [Kampot](/destinations/kampot) and [Kep](/destinations/kep) are a short step from the capital, and [Koh Rong](/destinations/koh-rong) is the island stop, reached by boat from Sihanoukville.",
+          "Keep a spare day for the boat. Sailings can be cancelled in bad weather, and a missed one costs a night. If you only want a taste of the coast, pick one of the three rather than all of them.",
+        ],
+      },
+      {
+        h: "Three weeks: the full loop",
+        image: "battambang-tower",
+        p: [
+          "Three weeks opens the loop: Phnom Penh, the coast, back through the capital and up to Siem Reap, with [Battambang](/destinations/battambang) as the stop between the two. Battambang has its own legs to Siem Reap and Phnom Penh, so it slots into the route instead of adding a detour.",
+          "At this length you can afford a slow day in each town, which is the real gain over a shorter trip.",
+        ],
+      },
+      {
+        h: "The route that fits your dates",
+        p: [
+          "Pick the number of days first, then the stops. Chain the legs in the [trip planner](/trip) to see the whole route at once, then book each leg on its own page. If the plan looks tight, drop a stop instead of shortening the stays.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Is 7 days enough for Cambodia?", a: "Yes, for the two main stops. A week fits Siem Reap with the temples of Angkor and Phnom Penh, linked by one leg. It does not leave room for the coast." },
+      { q: "How many days do I need for Siem Reap?", a: "Give it the larger part of a one-week trip. It is the base for Angkor, so allow more than a single day there, and extra time if you want to move slowly between temples." },
+      { q: "How many days in Koh Rong?", a: "Allow at least a couple of nights, since you need a boat to reach it. Add a spare day in case a sailing is cancelled, and see the [Koh Rong](/destinations/koh-rong) page for the legs." },
+      { q: "What is the best route through Cambodia?", a: "For a first visit, Phnom Penh and Siem Reap, then the coast if you have ten days or more, and Battambang with three weeks. Build it in the [trip planner](/trip)." },
+    ],
+    routes: [{ slug: "phnom-penh-to-siem-reap", image: "angkor-aerial" }, { slug: "phnom-penh-to-koh-rong", image: "koh-rong-sunset" }, { slug: "siem-reap-to-battambang" }],
+    go: [
+      { href: "/destinations/siem-reap", label: "Siem Reap", text: "The town for the temples of Angkor: buses, boats and the airport." },
+      { href: "/destinations/battambang", label: "Battambang", text: "The stop between Siem Reap and Phnom Penh." },
+      { href: "/trip", label: "Trip planner", text: "Chain your legs and book each one." },
+    ],
+  },
 ];
 
 export const questionBySlug = new Map(questions.map((q) => [q.slug, q]));
