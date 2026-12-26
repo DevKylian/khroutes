@@ -113,7 +113,8 @@
       "liens": [
         "/destinations/siem-reap"
       ],
-      "statut": "todo"
+      "statut": "done",
+      "publie": "2026-12-26"
     },
     {
       "slug": "/koh-rong-or-koh-rong-samloem",

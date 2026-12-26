@@ -247,6 +247,78 @@ export const questions: Question[] = [
       { href: "/trip", label: "Trip planner", text: "Chain your legs and book each one." },
     ],
   },
+  {
+    slug: "angkor-wat-ticket-price",
+    title: "Angkor Wat ticket price and what a pass covers",
+    h1: "Angkor Wat ticket price and what a pass covers",
+    description: "Angkor Wat ticket price: how the passes work, what a 1, 3 or 7-day pass covers, where to buy it and when the early start pays off. Plan it from Siem Reap.",
+    published: "2026-12-26",
+    updated: "2026-12-26",
+    answer: "You pay for a pass by the number of days, not per temple, and one pass covers the whole Angkor area.",
+    facts: ["Passes come by the day: 1, 3 or 7", "One pass covers Angkor Wat and the other temples", "Prices change: check the amount at the ticket office"],
+    intro: "The Angkor Wat ticket price is the first thing most visitors ask, and the honest answer is that it depends on the pass you pick, so we do not print an amount here that could be out of date. What stays stable is how the passes work, what they cover and how to avoid paying for days you will not use.",
+    image: "angkor-wat",
+    sections: [
+      {
+        h: "The short answer",
+        p: [
+          "There is no separate ticket for Angkor Wat. You buy a pass for the Angkor area, valid for a set number of days, and it gets you into the main temples, Angkor Wat included. The price grows with the length of the pass.",
+          "Work out how many temple days you want first, then pick the pass. The most common mistake is buying the longest one by reflex and using half of it.",
+        ],
+      },
+      {
+        h: "How much a pass costs",
+        p: [
+          "The amount is set by the ticket office and it can change, so we leave the figure out rather than risk quoting an old one. Read the price on the board at the office, or on the official ticket page, before you pay.",
+          "What is useful to know is the shape of the pricing: a one-day pass, a three-day pass and a seven-day pass, each costing more than the one before. Compare them against your plan, not against each other.",
+        ],
+      },
+      {
+        h: "What each pass covers",
+        image: "angkor-gate",
+        p: [
+          "Every pass covers the same ground: the temples inside the Angkor area, the walled city of Angkor Thom and the temples around it. The only difference is how long you have to use it.",
+          "A one-day pass is enough to see Angkor Wat and a few neighbours if you start early and keep moving. A three-day pass spreads the same visit over a slower pace, which suits the heat, and lets you reach the outer temples. It is the pass most people take.",
+          "A seven-day pass is for people who want the whole area, or who plan to stay in [Siem Reap](/destinations/siem-reap) for a week anyway. If your trip is short, it is rarely worth it.",
+        ],
+      },
+      {
+        h: "Where to buy tickets",
+        p: [
+          "Buy the pass at the official ticket office on the way to the temples, or online in advance. Hotels and guides also sell tours that include the pass: check what the price includes before you compare.",
+          "Buying in advance saves a queue at busy hours and means you can go straight to the gate. If you arrive late in the day, or do not know your dates yet, buying at the office is fine.",
+          "Keep the pass with you the whole time, because it is checked at each temple and it carries your photo.",
+        ],
+      },
+      {
+        h: "What is worth the early start",
+        image: "angkor-sunrise",
+        p: [
+          "Sunrise at Angkor Wat is the best-known reason to be up before dawn, and it is also the busiest hour. If you want it, go; if you would rather have the temple quiet, arrive soon after the gates open or come back later in the day.",
+          "The early start also beats the heat, which makes the walking between temples easier. Plan the big sites for the cool hours and keep the rest of the day for shade, lunch and a rest in town.",
+          "If you are flying in, the new airport is about 50 km from town, so allow for the transfer before an early day. The [Siem Reap airport to town](/routes/siem-reap-airport-to-siem-reap) page compares the options.",
+        ],
+      },
+      {
+        h: "Fitting it into the trip",
+        p: [
+          "For a week in the country, give Angkor the larger share, as the [how many days in Cambodia](/how-many-days-in-cambodia) page explains. To see how the rest of the budget behaves, read [is Cambodia expensive](/is-cambodia-expensive).",
+        ],
+      },
+    ],
+    faq: [
+      { q: "How much does it cost to visit Angkor Wat?", a: "It depends on the pass: one day, three days or seven days, each priced higher than the last. We do not quote a figure because it can change. Check the price at the ticket office before you pay." },
+      { q: "What does a 3-day Angkor Wat pass include?", a: "Entry to the temples of the Angkor area, Angkor Wat among them, for three days. It is the choice for a slower visit that includes the outer temples." },
+      { q: "Should I buy Angkor Wat tickets in advance?", a: "It is optional. Buying ahead saves time at the office when it is busy, but you can also buy on the day. Decide once you know how many days you will spend at the temples." },
+      { q: "Is it free to visit Angkor Wat after 5:30?", a: "Do not count on it. Opening hours and entry rules can change, so check with the ticket office or your hotel for the current ones before you plan an evening visit around them." },
+    ],
+    routes: [{ slug: "phnom-penh-to-siem-reap", image: "angkor-aerial" }, { slug: "siem-reap-airport-to-siem-reap" }, { slug: "bangkok-to-siem-reap" }],
+    go: [
+      { href: "/destinations/siem-reap", label: "Siem Reap", text: "The town for the temples of Angkor: buses, boats and the airport." },
+      { href: "/destinations/phnom-penh", label: "Phnom Penh", text: "The capital, a leg away from Siem Reap." },
+      { href: "/trip", label: "Trip planner", text: "Chain your legs and book each one." },
+    ],
+  },
 ];
 
 export const questionBySlug = new Map(questions.map((q) => [q.slug, q]));

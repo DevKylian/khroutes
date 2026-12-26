@@ -33,7 +33,7 @@ export default function Borders() {
           <header className="page-head">
             <h1>Land borders</h1>
             <p>
-              Six crossings carry nearly every overland trip in and out of Cambodia. Four are open, to Vietnam and Laos. The two to Thailand are suspended. Entry rules and the e-visa: <a href={EVISA_URL}>evisa.gov.kh</a>. Check before you go. Planning the rest of the trip? <Link href="/is-cambodia-safe">Is Cambodia safe for tourists?</Link> Budgeting? See <Link href="/is-cambodia-expensive">is Cambodia expensive or cheap</Link>. Sizing the trip? <Link href="/how-many-days-in-cambodia">How many days in Cambodia</Link>.
+              Six crossings carry nearly every overland trip in and out of Cambodia. Four are open, to Vietnam and Laos. The two to Thailand are suspended. Entry rules and the e-visa: <a href={EVISA_URL}>evisa.gov.kh</a>. Check before you go. Planning the rest of the trip? <Link href="/is-cambodia-safe">Is Cambodia safe for tourists?</Link> Budgeting? See <Link href="/is-cambodia-expensive">is Cambodia expensive or cheap</Link>. Sizing the trip? <Link href="/how-many-days-in-cambodia">How many days in Cambodia</Link>? Temples: <Link href="/angkor-wat-ticket-price">Angkor Wat ticket price</Link>.
             </p>
             <Byline updated={latestLiveWaveDate()} sources />
             </header>

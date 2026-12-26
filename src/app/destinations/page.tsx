@@ -55,7 +55,7 @@ export default function Destinations() {
           })}
         </ul>
         <p className="dest-around">
-          First trip? Read <Link href="/is-cambodia-safe">is Cambodia safe for tourists</Link> before you book, and <Link href="/is-cambodia-expensive">is Cambodia expensive</Link> to plan the budget. Short on time? <Link href="/how-many-days-in-cambodia">How many days in Cambodia</Link> shows what fits in a week or two.
+          First trip? Read <Link href="/is-cambodia-safe">is Cambodia safe for tourists</Link> before you book, and <Link href="/is-cambodia-expensive">is Cambodia expensive</Link> to plan the budget. Short on time? <Link href="/how-many-days-in-cambodia">How many days in Cambodia</Link> shows what fits in a week or two, and the <Link href="/angkor-wat-ticket-price">Angkor Wat ticket price</Link> page covers the temple pass.
         </p>
         {(Object.keys(regions) as RegionId[]).map((r) => (
           <section key={r} id={r} className="region">
