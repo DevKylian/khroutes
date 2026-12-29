@@ -141,7 +141,8 @@
         "/routes/sihanoukville-to-koh-rong",
         "/routes/sihanoukville-to-koh-rong-samloem"
       ],
-      "statut": "todo"
+      "statut": "done",
+      "publie": "2026-12-29"
     },
     {
       "slug": "/is-battambang-worth-visiting",

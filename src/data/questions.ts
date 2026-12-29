@@ -319,6 +319,69 @@ export const questions: Question[] = [
       { href: "/trip", label: "Trip planner", text: "Chain your legs and book each one." },
     ],
   },
+  {
+    slug: "koh-rong-or-koh-rong-samloem",
+    title: "Koh Rong or Koh Rong Samloem: which island to pick",
+    h1: "Koh Rong or Koh Rong Samloem: which island to pick",
+    description: "Koh Rong or Koh Rong Samloem? Two neighbouring islands off Sihanoukville, compared on where the boats land, the mood and how to choose where to stay.",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    answer: "Koh Rong is the larger island with a village by the main pier; Koh Rong Samloem is the quieter one to the south.",
+    facts: ["Koh Rong: larger, ferries land at Koh Touch", "Koh Rong Samloem: quieter, Saracen Bay and M'Pai Bay", "Speed ferry from Sihanoukville: 45 to 70 minutes"],
+    intro: "Koh Rong or Koh Rong Samloem is the choice most people face once they reach Sihanoukville, because both islands sit a short boat ride away and both have beaches. The difference is in the size, the quieter feel of one of them and where the boats drop you.",
+    image: "krs-palms",
+    sections: [
+      {
+        h: "The short answer",
+        p: [
+          "Pick Koh Rong if you want the larger island, a village by the pier and more choice of beaches. Pick Koh Rong Samloem if you want the quieter one to the south.",
+          "You do not have to choose for good: a boat links the two, so a short trip can include both.",
+        ],
+      },
+      {
+        h: "Koh Rong: what it is like",
+        image: "koh-rong-sunset",
+        p: [
+          "Koh Rong is the larger of the two islands off Sihanoukville. Most ferries land at Koh Touch, the village by the main pier, and some call at Long Set and Sok San beaches.",
+          "Long Set beach is a walk south of Koh Touch, which makes it easy to base yourself near the pier and still reach a beach on foot. Details are on the [Koh Rong](/destinations/koh-rong) page.",
+        ],
+      },
+      {
+        h: "Koh Rong Samloem: what it is like",
+        p: [
+          "Koh Rong Samloem is the quieter island, south of Koh Rong. Ferries land at Saracen Bay and M'Pai Bay.",
+          "Saracen Bay, on the east coast, has the main pier. M'Pai Bay is the village at the north tip. Check which of the two your ticket names before you leave, because they are not next to each other.",
+        ],
+      },
+      {
+        h: "How to get there",
+        p: [
+          "Both islands are reached by speed ferry from Sihanoukville, and the crossing takes 45 to 65 minutes to Koh Rong and 45 to 70 minutes to Koh Rong Samloem. See [Sihanoukville to Koh Rong](/routes/sihanoukville-to-koh-rong) and [Sihanoukville to Koh Rong Samloem](/routes/sihanoukville-to-koh-rong-samloem) for operators and piers.",
+          "Koh Rong Samloem also has a slow cargo boat to Saracen Bay. It takes three to four hours and often leaves later than scheduled.",
+          "Book online ahead, and in high season the day before at the latest. Boats are delayed or cancelled in storms and high swells, so keep a buffer day before a flight.",
+        ],
+      },
+      {
+        h: "Which one for you",
+        p: [
+          "Choose Koh Rong for a village on arrival and a few beaches within reach. Choose Koh Rong Samloem when quiet matters more than choice.",
+          "With a few days, do one after the other: the inter-island boat takes 10 to 50 minutes depending on the pier and the beach you land on. Koh Rong has several piers, so check which one your boat leaves from. See [Koh Rong to Koh Rong Samloem](/routes/koh-rong-to-koh-rong-samloem).",
+        ],
+      },
+    ],
+    faq: [
+      { q: "What is better, Koh Rong or Koh Rong Samloem?", a: "Neither wins outright. Koh Rong is larger, with a village by the main pier. Koh Rong Samloem is the quieter island. Choose by the mood you want, or visit both by inter-island boat." },
+      { q: "Is Koh Rong a party island?", a: "We have no figures on nightlife, so we do not rank it. What we can say is that Koh Rong is the larger of the two and has a village by its main pier, while Koh Rong Samloem is described as the quieter island." },
+      { q: "Is Koh Rong Samloem expensive?", a: "We do not have island prices to quote, so we leave out a figure. Compare accommodation and boat tickets for your dates before you decide." },
+      { q: "How do I get to Koh Rong?", a: "Take a speed ferry from Sihanoukville, 45 to 65 minutes. Most boats land at Koh Touch. Book ahead and check the pier named on your ticket." },
+    ],
+    routes: [{ slug: "sihanoukville-to-koh-rong", image: "koh-rong-sunset" }, { slug: "sihanoukville-to-koh-rong-samloem" }, { slug: "koh-rong-to-koh-rong-samloem" }],
+    go: [
+      { href: "/destinations/koh-rong", label: "Koh Rong", text: "The larger island, landing at Koh Touch." },
+      { href: "/destinations/koh-rong-samloem", label: "Koh Rong Samloem", text: "The quieter island to the south." },
+      { href: "/trip", label: "Trip planner", text: "Chain your legs and book each one." },
+    ],
+  },
 ];
 
 export const questionBySlug = new Map(questions.map((q) => [q.slug, q]));
