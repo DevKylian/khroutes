@@ -382,6 +382,69 @@ export const questions: Question[] = [
       { href: "/trip", label: "Trip planner", text: "Chain your legs and book each one." },
     ],
   },
+  {
+    slug: "is-battambang-worth-visiting",
+    title: "Is Battambang worth visiting? What it adds to a trip",
+    h1: "Is Battambang worth visiting?",
+    description: "Is Battambang worth visiting? What the riverside town offers, when the detour pays off, how to get there from Siem Reap or Phnom Penh, and how long to stay.",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    answer: "Yes, if you have a few spare days: it is a calm riverside town with short trips into the countryside.",
+    facts: ["Colonial shophouses by the river", "Phnom Sampov and the bamboo train are short tuk-tuk rides out", "Siem Reap to Battambang by minivan or bus: about 3 to 4 hours"],
+    intro: "Is Battambang worth visiting? For a first trip built around Angkor and the coast, it is an optional stop, not a must. For anyone with a few extra days, it is a quiet town with old shophouses, a river and easy trips out into the countryside, and it sits on a natural line between Siem Reap and Phnom Penh.",
+    image: "battambang-tower",
+    sections: [
+      {
+        h: "The short answer",
+        p: [
+          "Yes, if the trip is long enough to leave room for it. Battambang is not a place you tick off in an afternoon, and it does not compete with Angkor. What it gives you is a slower stop between two big destinations.",
+          "If you only have a week in the country, skip it. The [how many days in Cambodia](/how-many-days-in-cambodia) page explains what fits in a short trip.",
+        ],
+      },
+      {
+        h: "What there is to see in Battambang",
+        p: [
+          "The town is a riverside place of colonial shophouses, with the Independence Monument beside the Sangker river. You can walk the centre in a morning.",
+          "Most of what you come for is just outside. Phnom Sampov and the bamboo train are short tuk-tuk rides out of town, so a tuk-tuk for half a day covers both. Details are on the [Battambang](/destinations/battambang) page.",
+        ],
+      },
+      {
+        h: "Is it worth the detour?",
+        p: [
+          "It depends on where you are going next. From Siem Reap to Phnom Penh you can go direct, and Battambang then adds a stop and a little time on the road, for a town that is a change of pace from both cities.",
+          "The detour costs least when you use it as a step: Siem Reap, then Battambang, then Phnom Penh. You do not double back, and the train from Phnom Penh gives you a different way to cross the country.",
+          "It pays off less if you are short of days or if your priority is beaches. Then put the time into the south coast instead.",
+        ],
+      },
+      {
+        h: "How to get to Battambang",
+        p: [
+          "From Siem Reap, a shared minivan takes about 3 to 3.5 hours and a bus 3 to 4 hours. Giant Ibis runs two buses a day each way. Each bus company uses its own office as the departure point, so check the address. See [Siem Reap to Battambang](/routes/siem-reap-to-battambang).",
+          "There is also a boat across the Tonle Sap from Chong Kneas pier. It is smoothest from August to February and usually takes 6 to 7 hours. Take it for the floating villages, not for speed.",
+          "From Phnom Penh, the bus takes 4 to 6.5 hours (Giant Ibis gives 4h30). The Northern Line train runs once a day each way, leaves Phnom Penh in the morning and takes about 6.5 hours, and often runs late. See [Phnom Penh to Battambang](/routes/phnom-penh-to-battambang).",
+        ],
+      },
+      {
+        h: "How long to stay",
+        p: [
+          "Two nights is enough for most people: one full day for the town and a half day for the countryside around it. Add a night if you want to go slowly or take the boat.",
+          "Leave a margin before a flight, because the train and the boat are the slowest ways in.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Is Battambang worth visiting?", a: "Yes, if you have a few spare days. It is a quiet riverside town with short trips into the countryside, and it breaks up the road between Siem Reap and Phnom Penh. On a one-week trip, skip it." },
+      { q: "How do I get from Siem Reap to Battambang?", a: "By shared minivan (about 3 to 3.5 hours), by bus (3 to 4 hours, Giant Ibis runs two a day), or by boat across the Tonle Sap, which usually takes 6 to 7 hours." },
+      { q: "How much is a taxi from Siem Reap to Battambang?", a: "We have no taxi fare to quote, so we leave out a figure. Compare the minivan and the bus on the route page, and agree any private car price before you set off." },
+      { q: "Is Battambang safe?", a: "We have no separate figures for the town. The usual care applies: watch your bag and agree tuk-tuk prices first. The general picture is on the is Cambodia safe page." },
+    ],
+    routes: [{ slug: "siem-reap-to-battambang", image: "battambang-tower" }, { slug: "phnom-penh-to-battambang" }, { slug: "battambang-to-siem-reap" }],
+    go: [
+      { href: "/destinations/battambang", label: "Battambang", text: "The riverside town, by bus, train or boat." },
+      { href: "/destinations/siem-reap", label: "Siem Reap", text: "The town for the temples of Angkor." },
+      { href: "/trip", label: "Trip planner", text: "Chain your legs and book each one." },
+    ],
+  },
 ];
 
 export const questionBySlug = new Map(questions.map((q) => [q.slug, q]));
